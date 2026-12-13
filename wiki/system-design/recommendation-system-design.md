@@ -18,6 +18,10 @@ status: stub
 ## TL;DR
 End-to-end design of a scalable recommender: two-tower retrieval, candidate generation, and multi-stage ranking.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-15-system-design#sec-15-1]] · [[guide-15-system-design#sec-15-7]] · [[practice-12-design-rounds]]
+<!-- crosslink:end -->
+
 ## Intuition
 Production recommenders split into two stages: (1) candidate generation — retrieve O(100) candidates from millions using a two-tower model (user embedding × item embedding) and ANN search; (2) ranking — score candidates with a heavier model using cross-features, then apply business rules. This two-stage design balances recall (cheap retrieval) with precision (expensive ranking) at scale.
 

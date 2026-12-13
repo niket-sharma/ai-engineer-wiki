@@ -1,6 +1,32 @@
 # AI Engineer Wiki — Index
 
-> Last audited: 2026-05-16 | Pages: 82 | Stubs: 53
+> Last audited: 2026-12-13 | Pages: 132 | Stubs: 53
+
+## Revision Guide
+Start at the [Revision Guide Hub](guide/index.md) (study tracks by time, role, and round + active-recall flashcards) or jump directly to any chapter:
+- [[guide-01-ml-foundations]] — ML & deep learning foundations (learning theory, losses, AdamW, RMSNorm, SwiGLU)
+- [[guide-02-transformers]] — Transformers in depth (attention, MHA/MQA/GQA/MLA, RoPE, MoE, FlashAttention)
+- [[guide-03-tokenization-embeddings]] — Tokenization (BPE, WordPiece, SentencePiece) & embeddings (bi-encoder vs cross-encoder)
+- [[guide-04-pretraining]] — Pretraining at scale (data pipeline, Chinchilla scaling laws, BF16/FP8, 3D parallelism)
+- [[guide-05-post-training]] — Post-training: SFT, RLHF/PPO, DPO, GRPO/RLVR, Constitutional AI, distillation
+- [[guide-06-peft]] — Parameter-efficient fine-tuning (LoRA, QLoRA, model merging, catastrophic forgetting)
+- [[guide-07-inference-serving]] — Inference, decoding & serving (KV cache, PagedAttention, speculative decoding, quantization)
+- [[guide-08-prompt-context-engineering]] — Prompt engineering & context engineering in production
+- [[guide-09-rag]] — Retrieval-augmented generation (chunking, hybrid search, RRF, ANN indexes, reranking)
+- [[guide-10-agents]] — LLM agents & tool use (agent loop, MCP, memory, multi-agent systems, agent evals)
+- [[guide-11-evaluation]] — Evaluation (benchmarks, pass@k, LLM-as-judge, hallucination eval, statistical hygiene)
+- [[guide-12-safety-security]] — Safety, security & responsible AI (OWASP LLM Top 10, jailbreaks, guardrails)
+- [[guide-13-llmops]] — LLMOps & production engineering (reliability, caching, monitoring, experimentation)
+- [[guide-14-reasoning-multimodal]] — Reasoning / thinking models & multimodal architectures
+- [[guide-15-system-design]] — LLM system design interviews (45-min framework, cost math, 4 end-to-end designs)
+- [[guide-16-coding-drills]] — 14 coding drills from memory (attention, RoPE, KV cache, BPE, LoRA, DPO, RRF, agent loop)
+- [[guide-17-cheat-sheet]] — Night-before formula & numbers cheat sheet
+- [[guide-18-rapid-fire-qa]] — 80 rapid-fire active-recall Q&A flashcards
+- [[guide-19-behavioral-study-plan]] — Behavioral STAR stories, role flavors, 2-week & 4-week study plans
+
+### Practice Question Bank (595 Questions)
+Open the [Practice Question Bank Hub](guide/practice/index.md) or drill by area:
+- [[practice-01-core-llm]] · [[practice-02-prompting-context]] · [[practice-03-fine-tuning-alignment]] · [[practice-04-inference-serving]] · [[practice-05-rag-retrieval]] · [[practice-06-embeddings-vector-search]] · [[practice-07-agents-tool-use]] · [[practice-08-multimodal-voice]] · [[practice-09-evaluation]] · [[practice-10-safety-governance]] · [[practice-11-production-llmops]] · [[practice-12-design-rounds]] · [[practice-13-coding]] · [[practice-14-judgment-behavioral]]
 
 ## Transformer Architecture
 - [[attention-mechanism]] — Attention lets each token in a sequence selectively gather information from every other to
@@ -100,10 +126,25 @@
 
 ## Q&A
 - [[agents-qa]]
+- [[agents-tool-use-qa]]
 - [[behavioral-qa]]
+- [[coding-qa]]
+- [[design-rounds-qa]]
+- [[embeddings-vector-search-qa]]
+- [[evaluation-qa]]
+- [[fine-tuning-alignment-qa]]
+- [[inference-serving-qa]]
+- [[judgment-behavioral-qa]]
+- [[llm-core-concepts-qa]]
 - [[mlops-qa]]
+- [[multimodal-voice-qa]]
+- [[production-llmops-qa]]
+- [[prompting-context-qa]]
 - [[rag-qa]]
+- [[rag-retrieval-qa]]
+- [[rapid-fire-qa]]
 - [[rl-qa]]
+- [[safety-governance-qa]]
 - [[system-design-qa]]
 - [[transformers-qa]]
 
@@ -114,20 +155,4 @@
 
 ---
 
-## Obsidian Dataview Dashboards
-
-### Stubs to fill
-```dataview
-TABLE relevance, last_updated
-FROM "wiki/concepts"
-WHERE status = "stub"
-SORT relevance DESC
-```
-
-### High-priority pages not updated recently
-```dataview
-TABLE last_updated
-FROM "wiki"
-WHERE relevance = "high" AND last_updated < date(today) - dur(30 days)
-SORT last_updated ASC
-```
+*Using Obsidian? Open `wiki/obsidian-dashboards.md` for live Dataview stub and staleness tables.*

@@ -16,6 +16,10 @@ status: stub
 ## TL;DR
 Using heaps for top-K, streaming medians, k-way merge, and scheduling problems — O(log n) push/pop.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-16-coding-drills#sec-16-14]] · [[practice-13-coding]]
+<!-- crosslink:end -->
+
 ## Intuition
 A heap gives O(log n) insert and O(1) peek at min/max. Core patterns: Top-K elements — push all, maintain heap of size k (for top-K largest, use min-heap; pop when size > k, leaving k largest). K-way merge — seed with first element from each sorted list; pop min, push next from same list. Running median — two heaps: max-heap for lower half, min-heap for upper half; balance so sizes differ by at most 1. Scheduling — use min-heap keyed on deadline or end time.
 

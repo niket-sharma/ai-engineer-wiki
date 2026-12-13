@@ -12,7 +12,11 @@ status: current
 # Attention Mechanism
 
 ## TL;DR
-Attention lets each token in a sequence selectively gather information from every other token by computing weighted sums of value vectors. It is the core operation that gives transformers their power and is the dominant  topic for any AI engineer role.
+Attention lets each token in a sequence selectively gather information from every other token by computing weighted sums of value vectors. It is the core operation that gives transformers their power and is the dominant interview topic for any AI engineer role.
+
+<!-- crosslink:start -->
+> **Revise:** [[guide-02-transformers#sec-2-1]] · [[guide-02-transformers#sec-2-2]] · [[practice-01-core-llm]]
+<!-- crosslink:end -->
 
 ## Intuition
 Think of attention as a soft lookup table. You have a **query** (what you're looking for), **keys** (labels on each item in a library), and **values** (the actual content of each item). The query scores against every key; those scores become weights; you take a weighted sum of the values. Every token does this simultaneously, and the model learns which keys to pay attention to.
@@ -61,7 +65,7 @@ head_i = Attention(Q·W_Qi, K·W_Ki, V·W_Vi)
 | Expressive: any token can attend to any token | KV cache grows linearly with context length |
 | Differentiable soft lookup | Large d_model → large weight matrices |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Can you derive the attention formula and explain each component?

@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 DPO reformulates the RLHF objective as a supervised learning problem — no reward model, no PPO, no online sampling. Given (prompt, chosen, rejected) triplets, DPO directly optimizes the policy to increase the log probability ratio of chosen over rejected responses, relative to a reference model. It's simpler, cheaper, and often competitive with PPO RLHF for offline settings.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-05-post-training#sec-5-3]] · [[practice-03-fine-tuning-alignment]]
+<!-- crosslink:end -->
+
 ## Intuition
 RLHF stage 3 is complex: train a reward model, then run PPO to maximize it. Can we skip the reward model entirely?
 
@@ -71,7 +75,7 @@ Where:
 | Easy to implement with standard SFT code | Online DPO (best of both) adds back complexity |
 | Competitive quality on instruction following | PPO still preferred for complex reasoning/RL tasks |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Can you derive or explain the DPO loss at a conceptual level?

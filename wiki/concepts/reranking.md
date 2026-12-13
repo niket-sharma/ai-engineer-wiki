@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 Reranking is a second-stage retrieval step where a more powerful but slower model re-scores the top-K candidates from initial retrieval. Bi-encoders (used in ANN search) embed query and document independently — fast but miss fine-grained interactions. Cross-encoders attend to both query and document jointly — slower but much more accurate. Two-stage retrieval is the standard architecture for production RAG.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-03-tokenization-embeddings#sec-3-2]] · [[guide-09-rag#sec-9-4]] · [[practice-05-rag-retrieval]]
+<!-- crosslink:end -->
+
 ## Intuition
 **Stage 1 (Bi-encoder / ANN):** "Give me the 100 most relevant documents, fast."
 Embed query once, search vector index — O(log n). Fast. But bi-encoders can't model the interaction between query and document deeply.
@@ -75,7 +79,7 @@ score(q, d) = Σ_i max_j (q_i · d_j)
 | Can model query-document interaction deeply | Cross-encoder can't precompute → no offline speedup |
 | ColBERT: good tradeoff (mid-speed, mid-accuracy) | ColBERT requires storing token-level embeddings |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Do you understand the bi-encoder / cross-encoder distinction?

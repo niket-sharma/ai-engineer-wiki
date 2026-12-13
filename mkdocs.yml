@@ -1,28 +1,126 @@
 site_name: AI Engineer Wiki
-site_description: A living, compounding knowledge base for AI engineering
+site_description: AI / LLM Engineering Interview Revision Guide, interlinked concept wiki, and adaptive mock-interview agent
+site_url: https://niket-sharma.github.io/ai-engineer-wiki/
+repo_url: https://github.com/niket-sharma/ai-engineer-wiki
+repo_name: niket-sharma/ai-engineer-wiki
+edit_uri: edit/main/wiki/
+
 docs_dir: wiki
+
+exclude_docs: |
+  obsidian-dashboards.md
+  reports/
+  log.md
+
 theme:
   name: material
   features:
     - navigation.tabs
     - navigation.sections
-    - navigation.expand
+    - navigation.indexes
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.footer
+    - toc.follow
     - search.suggest
     - search.highlight
+    - search.share
     - content.code.copy
+    - content.action.edit
   palette:
-    - scheme: default
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
       primary: indigo
       accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
 
 plugins:
   - search
+  - tags
 
 markdown_extensions:
   - admonition
-  - pymdownx.details
-  - pymdownx.superfences
+  - attr_list
+  - md_in_html
   - footnotes
   - tables
   - toc:
       permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+extra_css:
+  - stylesheets/extra.css
+
+nav:
+  - Revision Guide:
+      - Start Here: guide/index.md
+      - Foundations & Training:
+          - "1. ML Foundations": guide/guide-01-ml-foundations.md
+          - "2. Transformers": guide/guide-02-transformers.md
+          - "3. Tokenization & Embeddings": guide/guide-03-tokenization-embeddings.md
+          - "4. Pretraining at Scale": guide/guide-04-pretraining.md
+          - "5. Post-training (RLHF/DPO/GRPO)": guide/guide-05-post-training.md
+          - "6. PEFT (LoRA/QLoRA)": guide/guide-06-peft.md
+      - Inference, RAG & Agents:
+          - "7. Inference & Serving": guide/guide-07-inference-serving.md
+          - "8. Prompt & Context Engineering": guide/guide-08-prompt-context-engineering.md
+          - "9. RAG": guide/guide-09-rag.md
+          - "10. Agents & Tool Use": guide/guide-10-agents.md
+      - Production & Frontier:
+          - "11. Evaluation": guide/guide-11-evaluation.md
+          - "12. Safety & Security": guide/guide-12-safety-security.md
+          - "13. LLMOps": guide/guide-13-llmops.md
+          - "14. Reasoning & Multimodality": guide/guide-14-reasoning-multimodal.md
+      - Interview Rounds & Cram:
+          - "15. System Design": guide/guide-15-system-design.md
+          - "16. Coding Drills": guide/guide-16-coding-drills.md
+          - "17. Formula Cheat Sheet": guide/guide-17-cheat-sheet.md
+          - "18. Rapid-Fire Q&A (80)": guide/guide-18-rapid-fire-qa.md
+          - "19. Behavioral & Study Plan": guide/guide-19-behavioral-study-plan.md
+      - Practice Bank (595 Qs):
+          - Practice Hub: guide/practice/index.md
+          - "20.1 Core LLM": guide/practice/practice-01-core-llm.md
+          - "20.2 Prompting & Context": guide/practice/practice-02-prompting-context.md
+          - "20.3 Fine-Tuning & Alignment": guide/practice/practice-03-fine-tuning-alignment.md
+          - "20.4 Serving & Scale": guide/practice/practice-04-inference-serving.md
+          - "20.5 Retrieval & RAG": guide/practice/practice-05-rag-retrieval.md
+          - "20.6 Embeddings & Vector Search": guide/practice/practice-06-embeddings-vector-search.md
+          - "20.7 Agents & Tool Use": guide/practice/practice-07-agents-tool-use.md
+          - "20.8 Multimodal & Voice": guide/practice/practice-08-multimodal-voice.md
+          - "20.9 Evaluation": guide/practice/practice-09-evaluation.md
+          - "20.10 Safety & Governance": guide/practice/practice-10-safety-governance.md
+          - "20.11 Production LLMOps": guide/practice/practice-11-production-llmops.md
+          - "20.12 Design Rounds": guide/practice/practice-12-design-rounds.md
+          - "20.13 Hands-On Coding": guide/practice/practice-13-coding.md
+          - "20.14 Judgment & Behavioral": guide/practice/practice-14-judgment-behavioral.md
+  - Wiki Index: index.md
+  - Concepts: concepts/
+  - System Design: system-design/
+  - Q&A Bank: qa/
+  - Cheatsheets: cheatsheets/

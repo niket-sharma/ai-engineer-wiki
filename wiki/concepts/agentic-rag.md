@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 RAG systems where an agent decides when, what, and how to retrieve — rather than a fixed pipeline.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-09-rag#sec-9-6]] · [[practice-05-rag-retrieval]]
+<!-- crosslink:end -->
+
 ## Intuition
 Standard RAG always retrieves before generating. Agentic RAG makes retrieval a decision: the agent determines if retrieval is needed, what query to use, how many rounds to retrieve, and whether retrieved context is sufficient (corrective RAG rejects bad context and re-retrieves). Self-RAG adds a token-level critic that evaluates retrieved passages mid-generation.
 

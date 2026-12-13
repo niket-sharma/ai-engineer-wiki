@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 Production RAG consists of two pipelines: an offline ingestion pipeline (documents → vectors) and an online query pipeline (question → answer). Most failures are in retrieval, not generation. Design for retrieval quality first.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-15-system-design#sec-15-3]] · [[practice-12-design-rounds]]
+<!-- crosslink:end -->
+
 ## Problem Statement
 Build a system that answers questions grounded in a private document corpus, with citations, at low latency and high accuracy.
 
@@ -151,7 +155,7 @@ Context:
 | Reranking | Skip | Cross-encoder | Include if precision matters; skip if latency < 1s |
 | LLM | GPT-4 | Claude Sonnet | Claude Sonnet best cost/quality for RAG |
 
-##  Angles
+## Interview Angles
 
 **Draw the architecture on a whiteboard:**
 Start with the two pipelines clearly separated. Explain each component. Then discuss what breaks at scale.

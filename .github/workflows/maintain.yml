@@ -1,5 +1,5 @@
-# OP-8 MAINTAIN — weekly autonomous wiki updater (interview-agent-spec.md §3.3).
-# Opens a PR (never pushes main); validate_wiki.py gates the merge via test.yml.
+# OP-8 MAINTAIN — weekly autonomous wiki updater (docs/dev/interview-agent-spec.md §3.3).
+# Opens a PR (never pushes main); validate_wiki.py gates the merge via ci.yml.
 name: Weekly Maintain
 
 on:

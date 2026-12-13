@@ -18,6 +18,10 @@ status: stub
 ## TL;DR
 Models that encode text into dense vectors for semantic search — the retrieval backbone of RAG systems.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-03-tokenization-embeddings#sec-3-2]] · [[practice-06-embeddings-vector-search]]
+<!-- crosslink:end -->
+
 ## Intuition
 Embedding models (SBERT, E5, BGE, Voyage) produce fixed-length vectors where semantically similar texts are close in vector space. They're trained with contrastive objectives: pull positive pairs (question + relevant passage) together, push negative pairs apart. Hard negatives (passages that look relevant but aren't) are crucial for training quality. Choosing the right embedding model depends on domain (general vs. domain-specific), query-document asymmetry, and multilingual requirements.
 

@@ -8,11 +8,10 @@ import os
 from pathlib import Path
 
 import streamlit as st
-
 from interview import (
+    STYLES,
     InterviewSession,
     LLMInterviewer,
-    STYLES,
     load_skill_ratings,
     resolve_scope,
 )

@@ -4,7 +4,7 @@ aliases: ["calibration", "Platt scaling", "isotonic regression", "ECE"]
 tags: [classic-ml, calibration, evaluation]
 related:
 - "[[gradient-boosting]]"
-- "[[evaluation-metrics]]"
+- "[[offline-vs-online-eval]]"
 - "[[imbalanced-classification]]"
 sources: []
 relevance: medium

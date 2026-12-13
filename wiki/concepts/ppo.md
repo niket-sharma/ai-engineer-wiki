@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 PPO (Proximal Policy Optimization) is the on-policy reinforcement learning algorithm used in the RLHF training stage. It addresses a fundamental RL problem: how do you update a policy using gradient ascent without taking steps so large that you destroy the current policy? PPO clips the policy ratio to stay within a trust region, giving stable training without the complexity of TRPO.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-05-post-training#sec-5-2]] · [[practice-03-fine-tuning-alignment]]
+<!-- crosslink:end -->
+
 ## Intuition
 In RL, you collect trajectories under the current policy, estimate the advantage (how much better an action was than expected), and update the policy to increase the probability of good actions. The problem: if your update step is too large, you overshoot and get a bad policy — and since the new policy generates new data, bad policies compound.
 
@@ -75,7 +79,7 @@ A_t = Σ_{k=0}^{∞} (γλ)^k δ_{t+k}    where δ_t = r_t + γV(s_{t+1}) - V(s_
 | Clipping prevents catastrophic updates | Sample-inefficient — needs fresh rollouts each iteration |
 | Well-understood, widely used | Sensitive to hyperparameters (ε, β, learning rate) |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Can you explain the clipping objective and why it prevents large updates?

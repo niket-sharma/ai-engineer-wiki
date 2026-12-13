@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 How PyTorch's autograd engine works and how to write custom layers, loss functions, and training loops.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-16-coding-drills#sec-16-2]] · [[guide-16-coding-drills#sec-16-3]] · [[guide-16-coding-drills#sec-16-4]] · [[practice-13-coding]]
+<!-- crosslink:end -->
+
 ## Intuition
 PyTorch uses dynamic computational graphs (define-by-run): the graph is built during the forward pass and discarded after backward. Every tensor has a `grad_fn` that points to the operation that created it, forming a DAG. `loss.backward()` traverses this DAG in reverse, accumulating gradients via the chain rule. Custom layers: subclass `nn.Module`, implement `forward()` — backward is automatic. Custom autograd functions: subclass `torch.autograd.Function`, implement `forward()` and `backward()` statically — needed for non-differentiable ops or memory-efficient custom kernels (like Flash Attention's custom CUDA kernel).
 

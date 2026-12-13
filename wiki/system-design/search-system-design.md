@@ -18,6 +18,10 @@ status: stub
 ## TL;DR
 End-to-end design of a production search system: query understanding, multi-stage retrieval, learning-to-rank.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-15-system-design#sec-15-1]] · [[guide-15-system-design#sec-15-7]] · [[practice-12-design-rounds]]
+<!-- crosslink:end -->
+
 ## Intuition
 Search decomposes into: (1) query understanding (spell correction, entity recognition, intent classification, query rewriting); (2) retrieval (BM25 + dense retrieval in parallel, merged with RRF); (3) ranking (learning-to-rank with GBDT or neural rankers, personalization signals); (4) result presentation (snippets, facets, spell suggestions). Each stage trades precision for recall or vice versa.
 

@@ -218,7 +218,7 @@ def psi(expected, actual, buckets=10):
 
 ---
 
-##  Angles
+## Interview Angles
 
 - "How do you prevent training-serving skew?" → Feature store with shared computation
 - "How do you handle model rollback?" → Blue-green deployment + model registry versioning

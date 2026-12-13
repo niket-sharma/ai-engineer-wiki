@@ -2,12 +2,12 @@
 .DS_Store
 *.swp
 *.tmp
+*:Zone.Identifier
 __pycache__/
 .env
-scripts/
 .claude/
 .claude/worktrees/
 CLAUDE.md
-plan.md
-plan-enhancement.md
 agent/.venv/
+plan/
+site/

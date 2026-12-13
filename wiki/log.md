@@ -59,3 +59,12 @@ Drop any of the following into `raw/` and say "Ingest raw/<path>":
 ## [OP] 2026-06-11 01:20
 ASSESS: graded 2026-06-11-kv-cache-drill.md — overall 1.2/4 over 5 questions; report wiki/reports/2026-06-11-kv-cache.md; queued 4 maintenance task(s).
 
+
+## [OP] 2026-12-13 02:20
+IMPORT-GUIDE: imported raw/guide/ai-engineering-interview-revision-guide.md into wiki/guide/ (19 chapters, 14 practice banks, 2 hubs) with active-recall flashcards and goal-oriented study tracks.
+
+## [OP] 2026-12-13 02:24
+IMPORT-QA: imported 595 practice questions (Part 20) + 80 rapid-fire Q&A (Part 18) into 15 L1/L2/L3 files in wiki/qa/.
+
+## [OP] 2026-12-13 02:28
+CROSSLINK: added scripts/crosslink_map.yaml and scripts/crosslink.py; applied two-way links across 63 concept/system-design pages and 16 guide chapters; wired ASSESS reports to link weak concepts to guide revision anchors.

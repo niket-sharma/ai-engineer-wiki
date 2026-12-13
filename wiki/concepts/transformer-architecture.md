@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 The transformer is a sequence model built entirely on attention (no recurrence, no convolution). It comes in three flavors: encoder-only (BERT), decoder-only (GPT), and encoder-decoder (T5). Decoder-only is the dominant architecture for modern LLMs.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-02-transformers#sec-2-3]] · [[guide-02-transformers#sec-2-5]] · [[guide-02-transformers#sec-2-6]] · [[practice-01-core-llm]]
+<!-- crosslink:end -->
+
 ## Intuition
 The original transformer was designed for machine translation. The encoder reads the source sentence (attending to everything bidirectionally); the decoder generates the target word-by-word, attending to what it has generated so far (causal self-attention) and to the encoder output (cross-attention).
 
@@ -76,7 +80,7 @@ Input → Token Embedding + Positional Encoding
 | Scales well with data and compute | Autoregressive generation is sequential |
 | Transfer learning via pretraining | Inference KV cache grows with context length |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Can you describe a transformer layer component-by-component?

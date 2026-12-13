@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 Attention is permutation-invariant — shuffle the input tokens and you get the same output. Positional encodings inject order information. The field has evolved from fixed sinusoidal (original transformer) to learned absolute to RoPE (now dominant) to ALiBi (good length extrapolation).
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-02-transformers#sec-2-4]] · [[practice-01-core-llm]]
+<!-- crosslink:end -->
+
 ## Intuition
 Attention computes dot products between token representations — it doesn't know if two tokens are adjacent or 1000 positions apart. PE fixes this by adding (or multiplying) position-dependent information into the representations before or during attention.
 
@@ -72,7 +76,7 @@ Where m is a head-specific slope. Closer tokens get higher attention scores. No 
 | RoPE | Relative positions, extendable | Slightly more complex |
 | ALiBi | Best extrapolation | Position biases may not capture all patterns |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Do you understand WHY positional encoding is needed (permutation invariance of attention)?

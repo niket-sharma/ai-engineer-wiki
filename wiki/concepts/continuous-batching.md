@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Process new requests at each decode step rather than waiting for the whole batch to finish — higher GPU utilization.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-07-inference-serving#sec-7-4]] · [[practice-04-inference-serving]]
+<!-- crosslink:end -->
+
 ## Intuition
 Static batching waits for every sequence in a batch to finish before accepting new requests — late-finishing sequences hold up the GPU for everyone. Continuous (in-flight) batching inserts new sequences into the batch at every decode iteration. Sequences that finish free their slots immediately. This keeps GPU utilization near 100% and dramatically improves throughput for variable-length workloads.
 

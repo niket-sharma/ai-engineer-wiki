@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Methods for understanding why a model makes a specific prediction — from global feature importance to local explanations.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-12-safety-security#sec-12-4]] · [[practice-10-safety-governance]]
+<!-- crosslink:end -->
+
 ## Intuition
 Two types: global (what features matter most overall?) and local (why did the model predict X for this specific instance?). Global: permutation importance (shuffle a feature, measure accuracy drop), SHAP summary plots, PDP (partial dependence plots — show marginal effect of a feature). Local: SHAP values (game-theoretic, additive feature attributions — the current gold standard), LIME (local linear approximation around a point). SHAP is preferred because it's consistent, locally accurate, and decomposes predictions into feature contributions that sum to the model output.
 

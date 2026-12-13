@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Dynamically selecting which model to use for each request based on cost, latency, and complexity.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-07-inference-serving#sec-7-7]] · [[guide-13-llmops#sec-13-2]] · [[practice-11-production-llmops]]
+<!-- crosslink:end -->
+
 ## Intuition
 Not every query needs GPT-4. A routing layer classifies incoming queries (by complexity, topic, or user tier) and sends them to the cheapest model that can handle them. Simple factual queries go to a 7B model; complex reasoning or creative tasks go to a frontier model. Routers can be learned (a small classifier trained on examples) or rule-based (keyword/length heuristics).
 

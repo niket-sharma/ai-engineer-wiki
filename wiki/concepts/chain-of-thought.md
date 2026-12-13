@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Prompting LLMs to reason step-by-step before answering — substantially improves performance on reasoning tasks.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-08-prompt-context-engineering#sec-8-1]] · [[guide-14-reasoning-multimodal#sec-14-1]] · [[practice-02-prompting-context]]
+<!-- crosslink:end -->
+
 ## Intuition
 Chain-of-thought works because reasoning tasks require intermediate computation. By prompting 'Let's think step by step' or providing few-shot examples with reasoning steps, you force the model to allocate additional forward passes to intermediate reasoning. Self-consistency samples multiple reasoning chains and takes the majority vote — averaging over diverse paths reduces errors from any single chain.
 

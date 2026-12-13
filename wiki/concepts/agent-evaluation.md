@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Measuring agent performance via task success, trajectory quality, and tool-use correctness.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-10-agents#sec-10-9]] · [[practice-07-agents-tool-use]]
+<!-- crosslink:end -->
+
 ## Intuition
 Unlike single-turn LLM eval, agents take multiple steps. Evaluation must account for the full trajectory — did it use the right tools in the right order? Did it recover from errors? Task success (did it complete the goal?) and trajectory quality (did it do so efficiently?) are the two primary axes.
 

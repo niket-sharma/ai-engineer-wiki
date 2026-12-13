@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Tracking token usage, latency, cost, and quality across LLM calls — enabling debugging and optimization.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-13-llmops#sec-13-1]] · [[guide-13-llmops#sec-13-4]] · [[practice-11-production-llmops]]
+<!-- crosslink:end -->
+
 ## Intuition
 LLM systems are opaque: a 'wrong' answer could be caused by a bad prompt, bad retrieval, bad model, or bad guardrail. Observability means instrumenting every LLM call with: input/output (for debugging), token counts (for cost), latency (for SLA monitoring), and quality scores (for regression detection). Tools like Langfuse and LangSmith provide trace UIs; Arize adds drift detection and evaluation at scale.
 

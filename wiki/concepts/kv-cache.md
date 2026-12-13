@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 KV cache stores the Key and Value projections for previously generated tokens so they don't need to be recomputed at each decoding step. Without it, generating token N requires recomputing K and V for all N-1 previous tokens — O(n²) total work. With it, generating token N requires only computing K and V for token N — O(n) total work. It's the most important inference optimization for autoregressive LLMs.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-07-inference-serving#sec-7-3]] · [[practice-04-inference-serving]]
+<!-- crosslink:end -->
+
 ## Intuition
 During autoregressive generation, the model is asked "given tokens 1..N, predict token N+1." For the attention operation at layer L, each token needs to attend to every previous token. The Keys and Values for tokens 1..N-1 were already computed on prior steps — there's no reason to recompute them. Cache them.
 
@@ -63,7 +67,7 @@ Rather than allocating a contiguous block of GPU memory for the full max sequenc
 | Essential for real-time generation | Must be carefully managed in multi-request serving |
 | Enables long-context generation | Paged/quantized KV cache adds implementation complexity |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Do you understand *why* only K and V are cached (not Q)?

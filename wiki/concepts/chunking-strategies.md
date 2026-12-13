@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 How to split documents into retrieval units — one of the highest-leverage decisions in RAG pipeline design.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-09-rag#sec-9-3]] · [[practice-05-rag-retrieval]]
+<!-- crosslink:end -->
+
 ## Intuition
 Chunks that are too small lose context; chunks too large hurt retrieval precision and exceed model context windows. Key strategies: fixed-size (split every N tokens with overlap); recursive (split on paragraph → sentence → word until small enough); semantic (split at topic boundaries using embedding similarity); late chunking (embed the whole document, then pool for each chunk — preserves global context). The right strategy depends on document structure and query type.
 

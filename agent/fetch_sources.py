@@ -22,8 +22,6 @@ Usage:
 """
 
 import argparse
-import json
-import re
 import sys
 import textwrap
 from datetime import datetime
@@ -365,7 +363,8 @@ def _fallback_youtube(source: dict) -> str:
 
 def trigger_ingest(out_path: str, verbose: bool = True) -> None:
     """Print the claude CLI ingest command (or run it if claude is in PATH)."""
-    import shutil, subprocess
+    import shutil
+    import subprocess
     cmd = f'claude "Ingest {out_path} into the wiki. Follow OP-1 from SKILL.md exactly."'
     if shutil.which("claude"):
         if verbose:

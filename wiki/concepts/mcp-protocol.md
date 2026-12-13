@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 Model Context Protocol (MCP) is an open standard (Anthropic, 2024) for connecting LLMs to external tools, data sources, and resources via a client-server protocol. It's analogous to HTTP for web services — a common interface so any LLM host can talk to any MCP server without custom integration code. As of 2025 it's gaining adoption rapidly (Cursor, Claude Desktop, many IDE integrations use it).
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-10-agents#sec-10-5]] · [[practice-07-agents-tool-use]]
+<!-- crosslink:end -->
+
 ## Intuition
 Before MCP: every LLM app needed custom code to integrate with each tool. Want GitHub + Slack + database? Write three different integrations, each in your app's format.
 
@@ -74,7 +78,7 @@ def search_database(query: str, table: str) -> str:
 | Supports resource reading, not just tool calling | Security model is not yet fully standardized |
 | Growing ecosystem (100s of MCP servers on GitHub) | Debugging distributed MCP servers is non-trivial |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Are you aware of MCP as an emerging standard?

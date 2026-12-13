@@ -29,6 +29,55 @@ WIKI_DIR = REPO_ROOT / "wiki"
 STATE_DIR = REPO_ROOT / "state"
 REPORTS_DIR = WIKI_DIR / "reports"
 INTERVIEWS_DIR = REPO_ROOT / "raw" / "interviews"
+CROSSLINK_MAP_PATH = REPO_ROOT / "scripts" / "crosslink_map.yaml"
+
+_PART_SLUGS = {
+    1: "guide-01-ml-foundations",
+    2: "guide-02-transformers",
+    3: "guide-03-tokenization-embeddings",
+    4: "guide-04-pretraining",
+    5: "guide-05-post-training",
+    6: "guide-06-peft",
+    7: "guide-07-inference-serving",
+    8: "guide-08-prompt-context-engineering",
+    9: "guide-09-rag",
+    10: "guide-10-agents",
+    11: "guide-11-evaluation",
+    12: "guide-12-safety-security",
+    13: "guide-13-llmops",
+    14: "guide-14-reasoning-multimodal",
+    15: "guide-15-system-design",
+    16: "guide-16-coding-drills",
+    17: "guide-17-cheat-sheet",
+    18: "guide-18-rapid-fire-qa",
+    19: "guide-19-behavioral-study-plan",
+}
+
+
+def _load_crosslink_map() -> dict:
+    if not CROSSLINK_MAP_PATH.exists():
+        return {}
+    try:
+        import yaml
+
+        return yaml.safe_load(CROSSLINK_MAP_PATH.read_text(encoding="utf-8")) or {}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def _revision_links_for(concept: str, crosslinks: dict) -> list[str]:
+    entry = crosslinks.get(concept) or {}
+    links: list[str] = []
+    for sec in entry.get("guide") or []:
+        m = re.fullmatch(r"(\d+)\.(\d+)", str(sec).strip())
+        if m:
+            slug = _PART_SLUGS.get(int(m.group(1)))
+            if slug:
+                links.append(f"[[{slug}#sec-{m.group(1)}-{m.group(2)}]]")
+    practice = entry.get("practice")
+    if practice:
+        links.append(f"[[{practice}]]")
+    return links
 
 # Elo (spec §4.1): K=32 for a concept's first 5 sessions, then 16.
 K_EARLY = 32
@@ -402,6 +451,16 @@ def render_report(transcript: Transcript, grades: list[Grade],
     if wiki_gaps:
         lines += ["", "## Wiki gaps (rubric too thin — queued for MAINTAIN)", ""]
         lines += [f"- [[{c}]]" for c in wiki_gaps]
+
+    crosslinks = _load_crosslink_map()
+    rev_lines: list[str] = []
+    for c in weakest:
+        rlinks = _revision_links_for(c, crosslinks)
+        if rlinks:
+            rev_lines.append(f"- [[{c}]] → {' · '.join(rlinks)}")
+    if rev_lines:
+        lines += ["", "## Recommended Guide Revision", ""]
+        lines += rev_lines
 
     lines += ["", "## 7-day micro study plan", ""]
     focus = weakest or list(avg)

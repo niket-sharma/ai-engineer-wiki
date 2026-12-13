@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Designing inputs to elicit desired LLM behavior — from few-shot examples to role prompting to output formatting.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-08-prompt-context-engineering#sec-8-1]] · [[guide-08-prompt-context-engineering#sec-8-2]] · [[guide-08-prompt-context-engineering#sec-8-3]] · [[guide-08-prompt-context-engineering#sec-8-4]] · [[practice-02-prompting-context]]
+<!-- crosslink:end -->
+
 ## Intuition
 Prompt engineering is the primary interface to LLM behavior before fine-tuning. Key techniques: few-shot examples (show don't tell); role prompting ('You are an expert...'); explicit output format specification; instruction ordering (most important instruction first and last); negative constraints ('Do not...'); and temperature/top-p for creativity vs. determinism. Prompts are fragile — small changes can have outsized effects.
 

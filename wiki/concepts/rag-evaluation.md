@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Frameworks and metrics for evaluating retrieval-augmented generation pipelines end-to-end.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-09-rag#sec-9-7]] · [[practice-05-rag-retrieval]]
+<!-- crosslink:end -->
+
 ## Intuition
 RAG has two failure modes: bad retrieval (right answer not fetched) and bad generation (right context, wrong answer). RAGAS separates these with component-level metrics: context precision/recall measure retrieval quality; faithfulness and answer relevance measure generation quality.
 

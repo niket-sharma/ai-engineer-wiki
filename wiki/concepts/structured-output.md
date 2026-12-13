@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Guaranteeing LLM output conforms to a schema — via constrained decoding or schema-aware prompting.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-07-inference-serving#sec-7-1]] · [[practice-02-prompting-context]]
+<!-- crosslink:end -->
+
 ## Intuition
 LLMs produce free text; applications need structured data. Two approaches: (1) schema-aware prompting (Instructor library — prompt with Pydantic model, retry on validation failure); (2) constrained decoding (Outlines, Guidance — modify the sampling distribution at each token step to only allow tokens valid under the current schema state). Constrained decoding is guaranteed to produce valid output; schema-aware prompting may need retries but works with any API.
 

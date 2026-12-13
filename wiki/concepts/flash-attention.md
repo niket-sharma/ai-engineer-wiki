@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 Flash Attention is an IO-aware implementation of standard scaled dot-product attention that avoids materializing the full n×n attention matrix in GPU HBM (high-bandwidth memory). It produces bit-identical results to standard attention but is 2–4× faster and uses O(n) memory instead of O(n²). It's the default attention kernel in all major training frameworks and LLM serving systems.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-02-transformers#sec-2-7]] · [[practice-01-core-llm]]
+<!-- crosslink:end -->
+
 ## Intuition
 Standard attention on a GPU:
 1. Compute QK^T → write n×n matrix to HBM (slow)
@@ -71,7 +75,7 @@ This produces exact softmax without ever having the full row in memory.
 | O(n) memory — enables very long contexts | Backward recomputation increases FLOPs slightly |
 | No quality loss (bit-identical on bfloat16) | Hardware-specific (optimized for A100/H100) |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Do you understand the GPU memory hierarchy and why IO matters?

@@ -1,14 +1,32 @@
 name: CI
-on: [push, pull_request]
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 jobs:
-  test:
+  verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
-      - run: pip install -r agent/requirements.txt pytest ruff
-      - run: make lint
-      - run: make test
-      - run: make audit
+          python-version-file: .python-version
+      - name: Install dependencies
+        run: pip install -r agent/requirements.txt
+      - name: Lint
+        run: make lint
+      - name: Test
+        run: make test
+      - name: Validate wiki integrity
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python3 scripts/validate_wiki.py --base "origin/${{ github.base_ref }}"
+          else
+            python3 scripts/validate_wiki.py
+          fi
+      - name: Audit wiki
+        run: make audit

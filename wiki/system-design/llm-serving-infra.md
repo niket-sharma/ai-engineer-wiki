@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 LLM serving is fundamentally a memory-bandwidth-bound problem at small batch sizes and a compute-bound problem at large batches. The critical optimizations are: continuous batching (fill GPU every cycle), paged attention (no memory waste), and tensor parallelism (cut per-token latency). KV cache management is the central engineering challenge.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-15-system-design#sec-15-5]] · [[practice-12-design-rounds]]
+<!-- crosslink:end -->
+
 ## Problem Statement
 Serve an LLM to many concurrent users at low latency (TTFT < 500ms) and high throughput (maximize tokens/sec/GPU-dollar).
 
@@ -122,7 +126,7 @@ Result: ~2–3× speedup for tasks where draft model's acceptance rate is high (
 | Quantization | FP16 | INT8 | INT8 in production — 50% memory, minimal quality loss |
 | Speculative decoding | Yes | No | Yes for structured output tasks; skip for open-ended |
 
-##  Angles
+## Interview Angles
 
 **Common questions:**
 - "What is continuous batching and why does it matter?"

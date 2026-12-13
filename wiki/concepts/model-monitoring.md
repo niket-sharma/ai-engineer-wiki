@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Detecting when a deployed model's inputs or performance change over time, requiring retraining or intervention.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-13-llmops#sec-13-4]] · [[practice-11-production-llmops]]
+<!-- crosslink:end -->
+
 ## Intuition
 Models degrade in production because the world changes. Two types: covariate shift (input distribution X changes but the relationship P(Y|X) stays the same — detectable without labels) and concept drift (the relationship P(Y|X) changes — requires labels to detect). PSI (Population Stability Index) is the industry standard for covariate shift; KS test and KL divergence are alternatives. Concept drift requires monitoring business metrics or ground truth labels (when available).
 

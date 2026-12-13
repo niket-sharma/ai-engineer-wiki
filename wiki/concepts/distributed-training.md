@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Splitting training computation across multiple GPUs — via data parallelism (DDP), model parallelism (FSDP/ZeRO), or both.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-04-pretraining#sec-4-5]] · [[practice-04-inference-serving]]
+<!-- crosslink:end -->
+
 ## Intuition
 DDP (Distributed Data Parallel): each GPU has a full model copy, processes different data shards, gradients are all-reduced. Simple but memory-inefficient — each GPU stores the full model. FSDP / ZeRO: shards model parameters, gradients, and optimizer states across GPUs. ZeRO-3 (fully sharded) eliminates all redundancy — each GPU only stores 1/N of everything, requires all-gather before each layer's forward/backward.
 

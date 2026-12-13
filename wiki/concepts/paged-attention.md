@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Manages KV cache in fixed-size blocks (like OS virtual memory paging) to eliminate fragmentation and enable dynamic sharing.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-07-inference-serving#sec-7-4]] · [[practice-04-inference-serving]]
+<!-- crosslink:end -->
+
 ## Intuition
 Traditional KV cache pre-allocates contiguous GPU memory for the maximum sequence length — most of it wasted for short sequences. PagedAttention (used by vLLM) stores KV cache in non-contiguous blocks, like OS virtual memory paging. This eliminates internal fragmentation, allows sharing KV blocks across parallel sequences (beam search, prefix caching), and dramatically improves GPU memory utilization.
 

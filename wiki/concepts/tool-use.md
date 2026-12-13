@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Giving LLMs access to external functions (search, code execution, APIs) to extend their capabilities.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-10-agents#sec-10-4]] · [[practice-07-agents-tool-use]]
+<!-- crosslink:end -->
+
 ## Intuition
 Tools let agents take actions beyond text generation. Key design decisions: schema design (tool names and descriptions are part of the prompt — clear descriptions improve selection accuracy); error handling (tools fail; agents need explicit error states and retry logic); tool selection (with many tools, a router or retrieval step selects the relevant subset to avoid polluting context).
 

@@ -1,5 +1,6 @@
 .PHONY: install chat ui audit fetch lint test docs serve-docs clean \
-        interview assess maintain validate
+        interview assess maintain validate update-index import-guide \
+        import-qa crosslink
 
 interview:
 	cd agent && python cli.py interview --topic $(TOPIC)
@@ -12,6 +13,21 @@ maintain:
 
 validate:
 	python3 scripts/validate_wiki.py
+
+update-index:
+	python3 scripts/update_index_stats.py
+
+import-guide:
+	python3 scripts/import_guide.py raw/guide/ai-engineering-interview-revision-guide.md
+	@if [ -f scripts/crosslink.py ] && [ -f scripts/crosslink_map.yaml ]; then \
+		python3 scripts/crosslink.py; \
+	fi
+
+import-qa:
+	python3 scripts/import_question_bank.py raw/guide/ai-engineering-interview-revision-guide.md
+
+crosslink:
+	python3 scripts/crosslink.py
 
 install:
 	cd agent && pip install -r requirements.txt
@@ -30,16 +46,16 @@ audit:
 
 lint:
 	ruff check agent/
-	python -m compileall -q agent/
+	python3 -m compileall -q agent/
 
 test:
 	pytest tests/ -v
 
 docs:
-	python scripts/wikilinks_to_md.py --dry-run
+	python3 scripts/wikilinks_to_md.py --dry-run
 
 serve-docs:
-	python scripts/wikilinks_to_md.py --no-backup
+	python3 scripts/wikilinks_to_md.py --no-backup
 	mkdocs serve
 
 clean:

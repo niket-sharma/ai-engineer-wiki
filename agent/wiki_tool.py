@@ -15,6 +15,7 @@ PREFERRED_WIKI_SUBDIR_ORDER = [
     "qa",
     "interview-qa",
     "-qa",
+    "guide",
     "concepts",
     "system-design",
     "companies",
@@ -27,7 +28,8 @@ def _read_text(path: Path) -> str:
 
 
 def _normalize_slug(value: str) -> str:
-    return value.strip().removesuffix(".md").lower()
+    slug = value.split("|", 1)[0].split("#", 1)[0]
+    return slug.strip().removesuffix(".md").lower()
 
 
 def _safe_resolve(path: Path) -> Path:
@@ -249,23 +251,48 @@ def _extract_frontmatter_info(text: str) -> FrontmatterInfo:
     return info
 
 
+_INLINE_CODE_RE = re.compile(r"(`+)(?:(?!\1).)*?\1")
+
+
+def _strip_code(text: str) -> str:
+    out: list[str] = []
+    in_fence = False
+    fence_char = ""
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith(("```", "~~~")):
+            ch = stripped[0]
+            if not in_fence:
+                in_fence = True
+                fence_char = ch
+            elif ch == fence_char:
+                in_fence = False
+                fence_char = ""
+            continue
+        if in_fence:
+            continue
+        out.append(_INLINE_CODE_RE.sub("", line))
+    return "\n".join(out)
+
+
 def _all_wiki_links(text: str) -> list[str]:
-    return re.findall(r"\[\[([^\]]+)\]\]", text)
+    return re.findall(r"\[\[([^\]]+)\]\]", _strip_code(text))
 
 
 def _iter_wiki_markdown() -> Iterable[Path]:
     for p in WIKI_DIR.rglob("*.md"):
-        if p.name in {"index.md", "log.md"}:
+        if p.parent == WIKI_DIR and p.name in {"index.md", "log.md"}:
             continue
         yield p
 
 
 def audit_wiki() -> str:
     pages = list(_iter_wiki_markdown())
-    page_slugs = {p.stem.lower() for p in pages}
 
     contradiction_entries: list[str] = []
-    inbound: dict[str, int] = {p.stem.lower(): 0 for p in pages}
+    inbound: dict[str, int] = {
+        p.stem.lower(): 0 for p in pages if p.name != "index.md"
+    }
     missing_links: dict[str, set[str]] = {}
     stub_pages: list[str] = []
     stale_high_priority: list[str] = []
@@ -280,6 +307,8 @@ def audit_wiki() -> str:
 
         for link in _all_wiki_links(text):
             slug = _normalize_slug(link)
+            if not slug:
+                continue
             if slug in inbound:
                 inbound[slug] += 1
             else:
@@ -296,7 +325,7 @@ def audit_wiki() -> str:
     orphan_pages = [
         p.relative_to(REPO_ROOT).as_posix()
         for p in pages
-        if inbound.get(p.stem.lower(), 0) == 0
+        if p.name != "index.md" and inbound.get(p.stem.lower(), 0) == 0
     ]
 
     missing_pages_lines: list[str] = []

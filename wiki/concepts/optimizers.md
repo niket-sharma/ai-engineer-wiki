@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Algorithms that update model weights from gradients — Adam/AdamW dominate, with memory-efficient alternatives emerging.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-01-ml-foundations#sec-1-3]] · [[practice-01-core-llm]]
+<!-- crosslink:end -->
+
 ## Intuition
 Adam tracks per-parameter first (m) and second (v) moment estimates of gradients. AdamW decouples weight decay from the gradient update (L2 regularization via Adam scales weight decay by the learning rate — AdamW applies it directly). Memory: Adam stores 3 copies of parameters (weights + m + v) = 3x parameter memory. Lion (from Google Brain) uses only the sign of the gradient update — 1.5x parameter memory, competitive quality. Shampoo uses matrix preconditioners — better for large batches.
 

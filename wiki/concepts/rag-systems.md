@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 RAG grounds LLM responses in retrieved documents, reducing hallucination and enabling knowledge updates without retraining. The core pattern: embed query → retrieve relevant chunks → prepend to context → generate. Real production systems add chunking strategy, reranking, hybrid search, and evaluation layers that are the meat of  questions.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-09-rag#sec-9-1]] · [[guide-09-rag#sec-9-2]] · [[guide-09-rag#sec-9-5]] · [[practice-05-rag-retrieval]]
+<!-- crosslink:end -->
+
 ## Intuition
 LLMs have knowledge frozen at training time and hallucinate when asked about specific facts, recent events, or private data. Instead of retraining (expensive), RAG retrieves relevant documents at query time and inserts them into the context window. The LLM now has access to fresh, specific knowledge for each query.
 
@@ -82,7 +86,7 @@ Generate a hypothetical answer to the query, embed that, then retrieve using the
 | Transparent — can cite sources | Hard to handle multi-hop reasoning |
 | Cost-effective vs. fine-tuning for knowledge | Embedding models may miss semantic nuances |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply (especially for finance use cases):**
 - Can you design a RAG pipeline end-to-end?

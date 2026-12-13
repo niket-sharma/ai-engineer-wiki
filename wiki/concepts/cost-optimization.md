@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Techniques to reduce LLM API and inference costs: caching, routing, batching, distillation.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-07-inference-serving#sec-7-7]] · [[guide-15-system-design#sec-15-2]] · [[practice-11-production-llmops]]
+<!-- crosslink:end -->
+
 ## Intuition
 At scale, LLM costs dominate. The lever hierarchy: (1) Prompt caching — reuse KV cache for identical prefixes (Anthropic, OpenAI both support this); (2) Semantic caching — cache responses for semantically similar queries; (3) Model routing — send simple queries to cheap small models, complex ones to expensive large models; (4) Distillation — train a small specialized model on the large model's outputs for a specific task; (5) Batch APIs — async processing at 50% cost discount when latency is not critical.
 

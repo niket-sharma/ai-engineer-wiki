@@ -4,7 +4,6 @@ from pathlib import Path
 from typing import Any
 
 import openai
-
 from wiki_tool import (
     APPEND_LOG_TOOL_SCHEMA,
     AUDIT_WIKI_TOOL_SCHEMA,

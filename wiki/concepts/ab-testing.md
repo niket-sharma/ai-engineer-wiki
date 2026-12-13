@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Randomized experiments to measure the causal effect of changes (model updates, UI changes) on business metrics.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-11-evaluation#sec-11-5]] · [[guide-13-llmops#sec-13-5]] · [[practice-09-evaluation]]
+<!-- crosslink:end -->
+
 ## Intuition
 An A/B test randomly assigns users to control (A) or treatment (B) and measures the difference in outcomes. The key decisions: power analysis (how many users needed to detect the target effect size?), metric choice (primary and guardrail metrics), and duration (long enough to avoid novelty effects). CUPED reduces variance by controlling for pre-experiment outcomes, allowing smaller or shorter experiments. Sequential testing (always-valid p-values) lets you peek at results without inflating false positive rates.
 

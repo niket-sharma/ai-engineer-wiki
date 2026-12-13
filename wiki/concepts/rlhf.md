@@ -2,7 +2,7 @@
 title: "RLHF"
 aliases: ["Reinforcement Learning from Human Feedback", "InstructGPT", "reward model", "RLAIF"]
 tags: [alignment, fine-tuning, rl]
-related: ["[[ppo]]", "[[dpo]]", "[[grpo]]", "[[lora-qlora]]", "[[sft]]"]
+related: ["[[ppo]]", "[[dpo]]", "[[grpo]]", "[[lora-qlora]]"]
 sources: ["training-knowledge"]
 relevance: high
 last_updated: 2026-04-22
@@ -13,6 +13,10 @@ status: current
 
 ## TL;DR
 RLHF is the three-stage pipeline that turns a pretrained language model into a helpful, harmless assistant: (1) supervised fine-tuning on demonstrations, (2) train a reward model on human preference pairs, (3) optimize the LM with PPO against the reward model. It's how GPT-4, Claude, and Llama Chat are aligned. DPO has largely replaced stage 3 for offline settings, but RLHF with online RL remains SOTA for frontier models.
+
+<!-- crosslink:start -->
+> **Revise:** [[guide-05-post-training#sec-5-1]] · [[guide-05-post-training#sec-5-2]] · [[guide-05-post-training#sec-5-5]] · [[practice-03-fine-tuning-alignment]]
+<!-- crosslink:end -->
 
 ## Intuition
 A pretrained LM is good at predicting text distributions but not at being helpful. RLHF uses human feedback as a training signal:
@@ -74,7 +78,7 @@ This is why PPO is memory-expensive: 4× model memory at minimum.
 | Online exploration generates new data | Complex training pipeline |
 | Works with any differentiable reward signal | Reward model can have its own biases/errors |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Can you describe all three RLHF stages and what each one does?

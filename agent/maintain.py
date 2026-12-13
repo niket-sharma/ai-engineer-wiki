@@ -130,8 +130,8 @@ def write_wiki_page(rel_path: str, content: str, budget: PageBudget,
     target = (REPO_ROOT / rel_path).resolve()
     try:
         target.relative_to(WIKI_DIR.resolve())
-    except ValueError:
-        raise ValueError(f"MAINTAIN may only write under wiki/: {rel_path}")
+    except ValueError as exc:
+        raise ValueError(f"MAINTAIN may only write under wiki/: {rel_path}") from exc
 
     if not budget.allow(rel_path):
         changelog.append(ChangelogEntry(rel_path, "skipped", source,

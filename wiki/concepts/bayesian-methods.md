@@ -5,7 +5,7 @@ tags: [classic-ml, statistics, bayesian]
 related:
 - "[[calibration]]"
 - "[[ab-testing]]"
-- "[[ensemble-methods]]"
+- "[[gradient-boosting]]"
 sources: []
 relevance: medium
 last_updated: 2026-05-16

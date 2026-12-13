@@ -1,0 +1,209 @@
+# Two-way mapping between wiki/{concepts,system-design} slugs and wiki/guide/ sections.
+# Used by scripts/crosslink.py and agent/assess.py (weakness report revision links).
+
+# Transformers & Core Architecture
+attention-mechanism:
+  guide: ["2.1", "2.2"]
+  practice: practice-01-core-llm
+transformer-architecture:
+  guide: ["2.3", "2.5", "2.6"]
+  practice: practice-01-core-llm
+positional-encoding:
+  guide: ["2.4"]
+  practice: practice-01-core-llm
+flash-attention:
+  guide: ["2.7"]
+  practice: practice-01-core-llm
+kv-cache:
+  guide: ["7.3"]
+  practice: practice-04-inference-serving
+
+# Fine-Tuning & Alignment
+lora-qlora:
+  guide: ["6.2", "6.3"]
+  practice: practice-03-fine-tuning-alignment
+rlhf:
+  guide: ["5.1", "5.2", "5.5"]
+  practice: practice-03-fine-tuning-alignment
+ppo:
+  guide: ["5.2"]
+  practice: practice-03-fine-tuning-alignment
+dpo:
+  guide: ["5.3"]
+  practice: practice-03-fine-tuning-alignment
+grpo:
+  guide: ["5.4"]
+  practice: practice-03-fine-tuning-alignment
+
+# Inference & Serving
+continuous-batching:
+  guide: ["7.4"]
+  practice: practice-04-inference-serving
+paged-attention:
+  guide: ["7.4"]
+  practice: practice-04-inference-serving
+speculative-decoding:
+  guide: ["7.4"]
+  practice: practice-04-inference-serving
+quantization:
+  guide: ["7.5"]
+  practice: practice-04-inference-serving
+tensor-parallelism:
+  guide: ["4.5", "7.4"]
+  practice: practice-04-inference-serving
+model-routing:
+  guide: ["7.7", "13.2"]
+  practice: practice-11-production-llmops
+cost-optimization:
+  guide: ["7.7", "15.2"]
+  practice: practice-11-production-llmops
+structured-output:
+  guide: ["7.1"]
+  practice: practice-02-prompting-context
+
+# Training Mechanics
+distributed-training:
+  guide: ["4.5"]
+  practice: practice-04-inference-serving
+mixed-precision-training:
+  guide: ["4.4"]
+  practice: practice-01-core-llm
+gradient-checkpointing:
+  guide: ["4.5"]
+  practice: practice-04-inference-serving
+optimizers:
+  guide: ["1.3"]
+  practice: practice-01-core-llm
+learning-rate-schedules:
+  guide: ["1.3", "4.6"]
+  practice: practice-01-core-llm
+interpretability:
+  guide: ["12.4"]
+  practice: practice-10-safety-governance
+
+# RAG & Retrieval
+rag-systems:
+  guide: ["9.1", "9.2", "9.5"]
+  practice: practice-05-rag-retrieval
+chunking-strategies:
+  guide: ["9.3"]
+  practice: practice-05-rag-retrieval
+hybrid-search:
+  guide: ["9.4"]
+  practice: practice-05-rag-retrieval
+bm25-and-sparse-retrieval:
+  guide: ["9.4"]
+  practice: practice-05-rag-retrieval
+query-rewriting:
+  guide: ["9.4"]
+  practice: practice-05-rag-retrieval
+reranking:
+  guide: ["3.2", "9.4"]
+  practice: practice-05-rag-retrieval
+vector-databases:
+  guide: ["9.4"]
+  practice: practice-06-embeddings-vector-search
+embedding-models:
+  guide: ["3.2"]
+  practice: practice-06-embeddings-vector-search
+embedding-evaluation:
+  guide: ["3.2"]
+  practice: practice-06-embeddings-vector-search
+rag-evaluation:
+  guide: ["9.7"]
+  practice: practice-05-rag-retrieval
+agentic-rag:
+  guide: ["9.6"]
+  practice: practice-05-rag-retrieval
+
+# Agents & Prompting
+agent-architectures:
+  guide: ["10.2", "10.3"]
+  practice: practice-07-agents-tool-use
+agent-memory:
+  guide: ["10.6"]
+  practice: practice-07-agents-tool-use
+multi-agent-systems:
+  guide: ["10.7"]
+  practice: practice-07-agents-tool-use
+langgraph-agents:
+  guide: ["10.2", "10.3"]
+  practice: practice-07-agents-tool-use
+mcp-protocol:
+  guide: ["10.5"]
+  practice: practice-07-agents-tool-use
+function-calling:
+  guide: ["10.4"]
+  practice: practice-07-agents-tool-use
+tool-use:
+  guide: ["10.4"]
+  practice: practice-07-agents-tool-use
+agent-evaluation:
+  guide: ["10.9"]
+  practice: practice-07-agents-tool-use
+prompt-engineering:
+  guide: ["8.1", "8.2", "8.3", "8.4"]
+  practice: practice-02-prompting-context
+chain-of-thought:
+  guide: ["8.1", "14.1"]
+  practice: practice-02-prompting-context
+
+# Evaluation, Safety & Production Ops
+llm-evaluation:
+  guide: ["11.1", "11.3", "11.4"]
+  practice: practice-09-evaluation
+offline-vs-online-eval:
+  guide: ["11.4", "13.5"]
+  practice: practice-09-evaluation
+ab-testing:
+  guide: ["11.5", "13.5"]
+  practice: practice-09-evaluation
+prompt-injection:
+  guide: ["12.1", "12.2"]
+  practice: practice-10-safety-governance
+safety-and-guardrails:
+  guide: ["12.3", "12.5"]
+  practice: practice-10-safety-governance
+observability-llm:
+  guide: ["13.1", "13.4"]
+  practice: practice-11-production-llmops
+model-monitoring:
+  guide: ["13.4"]
+  practice: practice-11-production-llmops
+
+# System Design
+rag-pipeline-design:
+  guide: ["15.3"]
+  practice: practice-12-design-rounds
+llm-serving-infra:
+  guide: ["15.5"]
+  practice: practice-12-design-rounds
+embedding-service-design:
+  guide: ["15.1", "15.7"]
+  practice: practice-12-design-rounds
+search-system-design:
+  guide: ["15.1", "15.7"]
+  practice: practice-12-design-rounds
+recommendation-system-design:
+  guide: ["15.1", "15.7"]
+  practice: practice-12-design-rounds
+ml-feature-pipeline-design:
+  guide: ["15.1"]
+  practice: practice-12-design-rounds
+
+# Coding & Classic ML
+pytorch-internals:
+  guide: ["16.2", "16.3", "16.4"]
+  practice: practice-13-coding
+dynamic-programming:
+  guide: ["16.14"]
+  practice: practice-13-coding
+graph-algorithms:
+  guide: ["16.14"]
+  practice: practice-13-coding
+heap-patterns:
+  guide: ["16.14"]
+  practice: practice-13-coding
+two-pointers-sliding-window:
+  guide: ["16.14"]
+  practice: practice-13-coding

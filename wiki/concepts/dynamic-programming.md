@@ -16,6 +16,10 @@ status: stub
 ## TL;DR
 Breaking problems into overlapping subproblems and caching results — eliminates exponential recomputation.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-16-coding-drills#sec-16-14]] · [[practice-13-coding]]
+<!-- crosslink:end -->
+
 ## Intuition
 DP applies when a problem has optimal substructure (optimal solution composed of optimal subsolutions) and overlapping subproblems (same sub-problems solved multiple times). Two implementations: top-down (memoization — recursive + cache) and bottom-up (tabulation — iterative, fill a table). Pattern recognition: if the problem asks for 'minimum/maximum/count of ways' and has a 'decision at each step', suspect DP. Common patterns: 1D DP (climbing stairs, house robber), 2D DP (longest common subsequence, edit distance), interval DP (matrix chain multiplication), knapsack.
 

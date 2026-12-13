@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Training with lower-precision floats (FP16/BF16) for speed and memory savings, with FP32 master weights for stability.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-04-pretraining#sec-4-4]] · [[practice-01-core-llm]]
+<!-- crosslink:end -->
+
 ## Intuition
 FP32 training is slow and memory-hungry. Mixed precision keeps weights in FP16/BF16 for compute (faster, smaller) but accumulates gradients in FP32 (stable). BF16 (Brain Float) has the same exponent range as FP32 (avoids overflow/underflow) but only 7 mantissa bits vs. FP16's 10. For modern hardware (A100+, H100), BF16 is preferred over FP16 because it doesn't require manual loss scaling. FP8 is emerging for H100 forward passes.
 

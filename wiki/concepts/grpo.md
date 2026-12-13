@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 GRPO (Group Relative Policy Optimization) is the RL algorithm used to train DeepSeek-R1 reasoning models. It replaces PPO's learned value function with a group-based reward baseline: sample G outputs per prompt, use the group mean as the baseline, normalize advantages by group std. This eliminates the need for a separate critic model (saving ~50% memory) while maintaining stable training.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-05-post-training#sec-5-4]] · [[practice-03-fine-tuning-alignment]]
+<!-- crosslink:end -->
+
 ## Intuition
 PPO needs a value model V(s) to estimate how good a state is (the baseline for advantage computation). Training this requires a whole extra model, doubling memory overhead.
 
@@ -70,7 +74,7 @@ Where:
 | Works well with verifiable rewards | Less suitable for complex reward signals without clear grouping |
 | Enabled SOTA reasoning (DeepSeek-R1) | G is a new hyperparameter to tune |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Do you know what GRPO is and why it's relevant (DeepSeek-R1)?

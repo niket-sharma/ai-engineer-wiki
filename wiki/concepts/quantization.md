@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Reducing model weight/activation precision to shrink memory and increase throughput at the cost of some accuracy.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-07-inference-serving#sec-7-5]] · [[practice-04-inference-serving]]
+<!-- crosslink:end -->
+
 ## Intuition
 A 70B model in FP16 needs ~140GB of GPU memory. INT4 quantization cuts that to ~35GB — same model, 4× smaller, runs on a single A100 80GB instead of two. The tradeoff: quantization introduces rounding error that can degrade generation quality, especially for reasoning tasks.
 

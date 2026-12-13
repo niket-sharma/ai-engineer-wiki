@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 How agents persist and access information across steps and sessions — from in-context to external stores.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-10-agents#sec-10-6]] · [[practice-07-agents-tool-use]]
+<!-- crosslink:end -->
+
 ## Intuition
 In-context memory (the agent's current context window) is fast but limited. Episodic memory (stored interaction history, retrieved by similarity) enables learning across sessions. Semantic memory (a knowledge base of facts) is long-term and structured. Procedural memory (learned skills, fine-tuned into the model weights) is persistent but expensive to update. RAG is the most common implementation of episodic + semantic memory for agents.
 

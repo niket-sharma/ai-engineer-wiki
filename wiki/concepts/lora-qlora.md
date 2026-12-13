@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 LoRA fine-tunes a pretrained model by adding low-rank decomposition matrices to frozen weight matrices — instead of updating all W (d×d), you train two small matrices A (d×r) and B (r×d) where r << d. QLoRA extends this by quantizing the frozen base model to 4-bit (NF4), enabling fine-tuning of 65B+ models on a single A100. Both are now the default approach for instruction tuning and preference optimization.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-06-peft#sec-6-2]] · [[guide-06-peft#sec-6-3]] · [[practice-03-fine-tuning-alignment]]
+<!-- crosslink:end -->
+
 ## Intuition
 Full fine-tuning updates every weight in the model. For a 7B model that's 7 billion gradient updates per step — expensive in compute and memory.
 
@@ -78,7 +82,7 @@ h = Wx + BAx = Wx + ΔWx
 | Works with 4-bit base models (QLoRA) | QLoRA: bfloat16 compute with 4-bit storage → still needs GPU with large VRAM |
 | Multiple LoRA adapters can be swapped at serving time | Adapter merging can cause interference if not careful |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Can you explain the low-rank decomposition mathematically?

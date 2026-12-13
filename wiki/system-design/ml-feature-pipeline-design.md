@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Design of pipelines that compute, serve, and monitor ML features across batch and streaming paths.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-15-system-design#sec-15-1]] · [[practice-12-design-rounds]]
+<!-- crosslink:end -->
+
 ## Intuition
 Feature pipelines have two latency classes: (1) batch — daily/hourly jobs (Spark, dbt) that compute aggregations like '30-day purchase count'; (2) streaming — sub-second Flink/Kafka jobs for real-time signals like 'last 5 clicks'. The feature store bridges them: offline store (Parquet/Delta, point-in-time correct joins for training) and online store (Redis/Cassandra, low-latency serving for inference). The hardest problem: training-serving skew — features computed differently at training time vs. serving time.
 

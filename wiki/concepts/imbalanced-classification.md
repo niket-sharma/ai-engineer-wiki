@@ -5,7 +5,7 @@ tags: [classic-ml, classification, imbalance]
 related:
 - "[[calibration]]"
 - "[[gradient-boosting]]"
-- "[[evaluation-metrics]]"
+- "[[offline-vs-online-eval]]"
 sources: []
 relevance: medium
 last_updated: 2026-05-16
@@ -39,7 +39,7 @@ With 99% negatives, a model predicting 'always negative' gets 99% accuracy but 0
 ## Connections
 - [[calibration]] — Resampling breaks calibration; calibrate after any resampling
 - [[gradient-boosting]] — GBDTs support class weights natively via `scale_pos_weight`
-- [[evaluation-metrics]] — Use precision/recall/F1/AUC-PR, not accuracy, for imbalanced data
+- [[offline-vs-online-eval]] — Use precision/recall/F1/AUC-PR, not accuracy, for imbalanced data
 
 ## Sources
 <!-- Add raw/ source paths after ingestion -->

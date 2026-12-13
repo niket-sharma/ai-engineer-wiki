@@ -14,6 +14,10 @@ status: current
 ## TL;DR
 LLM agents combine a language model with tools, memory, and a control loop — the LLM decides what to do next, calls tools, observes results, and repeats. LangGraph implements this as a stateful directed graph (StateGraph) where nodes are Python functions and edges can be conditional. It's the dominant production framework for multi-step, agentic workflows as of 2025.
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-10-agents#sec-10-2]] · [[guide-10-agents#sec-10-3]] · [[practice-07-agents-tool-use]]
+<!-- crosslink:end -->
+
 ## Intuition
 A single LLM call is like a single function call — input in, output out, stateless. An agent is like a program: it has state, can call external functions (tools), loop, branch, and make decisions. The LLM serves as the "reasoning engine" that decides what action to take at each step.
 
@@ -96,7 +100,7 @@ llm_with_tools = llm.bind_tools(tools)
 | Streaming built-in | Debugging multi-agent systems is hard |
 | Works with any LLM that supports tool/function calling | Long-running agents can drift from original intent |
 
-##  Angles
+## Interview Angles
 
 **What to understand deeply:**
 - Do you understand the ReAct pattern and why agents need it?

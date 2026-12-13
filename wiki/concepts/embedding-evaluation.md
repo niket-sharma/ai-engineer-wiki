@@ -17,6 +17,10 @@ status: stub
 ## TL;DR
 Measuring embedding model quality via retrieval benchmarks (MTEB) and ranking metrics (NDCG, MRR).
 
+<!-- crosslink:start -->
+> **Revise:** [[guide-03-tokenization-embeddings#sec-3-2]] · [[practice-06-embeddings-vector-search]]
+<!-- crosslink:end -->
+
 ## Intuition
 Embeddings are measured by how well they support downstream retrieval. MTEB (Massive Text Embedding Benchmark) is the standard suite. Key metrics: NDCG@k (quality-weighted ranking), MRR (where does the first relevant result appear), Recall@k (what fraction of relevant items are in the top k).
 

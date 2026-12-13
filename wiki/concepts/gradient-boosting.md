@@ -3,7 +3,7 @@ title: "Gradient Boosting"
 aliases: ["XGBoost", "LightGBM", "CatBoost", "GBDT"]
 tags: [classic-ml, ensemble, trees]
 related:
-- "[[ensemble-methods]]"
+- "[[imbalanced-classification]]"
 - "[[calibration]]"
 - "[[feature-engineering]]"
 sources: []
@@ -37,7 +37,7 @@ Gradient boosting builds an ensemble one tree at a time, where each new tree fit
 - Gotchas / misconceptions to avoid
 
 ## Connections
-- [[ensemble-methods]] — Boosting is one of the three main ensemble paradigms (alongside bagging and stacking)
+- **Ensemble paradigms** — Boosting is one of the three main ensemble paradigms (alongside bagging and stacking)
 - [[calibration]] — GBDT outputs are not calibrated probabilities; Platt scaling or isotonic regression is needed
 - [[feature-engineering]] — GBDTs handle monotone constraints natively, useful for financial and medical features
 
