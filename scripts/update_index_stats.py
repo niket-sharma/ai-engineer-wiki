@@ -2,6 +2,7 @@
 """Recompute wiki page and stub counts and update the header in wiki/index.md."""
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from datetime import date
@@ -42,6 +43,21 @@ def update_index(index_path: Path = INDEX_PATH, wiki_dir: Path = WIKI_DIR) -> st
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Recompute wiki page and stub counts in wiki/index.md."
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Report counts without modifying wiki/index.md",
+    )
+    args = parser.parse_args()
+
+    if args.check:
+        total, stubs = count_pages()
+        print(f"Pages: {total} | Stubs: {stubs}")
+        return 0
+
     header = update_index()
     print(f"Updated wiki/index.md: {header}")
     return 0

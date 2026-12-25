@@ -19,6 +19,8 @@ def test_audit_wiki_runs():
     assert "Wiki Audit Report" in result
     assert "Orphan Pages" in result
     assert "Stub Pages" in result
+    # Normal Q&A prose mentioning "contradiction rate" must not trigger false positives
+    assert "### Unresolved Contradictions: 0" in result
 
 
 def test_list_wiki_pages():

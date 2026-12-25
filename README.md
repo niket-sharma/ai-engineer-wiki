@@ -21,7 +21,8 @@ Browse the **[Live Docs Site](https://niket-sharma.github.io/ai-engineer-wiki/)*
 | **🎯 595-question practice bank** | [Practice Question Bank Hub](wiki/guide/practice/index.md) — 14 topic banks with collapsible active-recall answers |
 | **💻 Coding drills from memory** | [14 Coding Drills](wiki/guide/guide-16-coding-drills.md) · [32 Hands-On Coding Prompts](wiki/guide/practice/practice-13-coding.md) |
 | **🏗️ LLM system design** | [45-Min Design Framework & 4 Walkthroughs](wiki/guide/guide-15-system-design.md) · [49 Design Prompts](wiki/guide/practice/practice-12-design-rounds.md) |
-| **📄 Single-file offline / Ctrl+F** | [`raw/guide/ai-engineering-interview-revision-guide.md`](raw/guide/ai-engineering-interview-revision-guide.md) |
+| **📕 Printable / Offline PDF** | [Open 127-Page PDF in Browser](https://niket-sharma.github.io/ai-engineer-wiki/assets/LLM_Engineering_Interview_Guide.pdf) · [GitHub copy](wiki/assets/LLM_Engineering_Interview_Guide.pdf) |
+| **📄 Single-file Markdown / Ctrl+F** | [`raw/guide/ai-engineering-interview-revision-guide.md`](raw/guide/ai-engineering-interview-revision-guide.md) |
 
 ---
 

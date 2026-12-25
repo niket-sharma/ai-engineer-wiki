@@ -9,7 +9,6 @@ All tests run offline: no LLMInterviewer is constructed.
 import re
 
 import pytest
-
 from interview import (
     BAND,
     DEFAULT_RATING,
@@ -25,7 +24,6 @@ from interview import (
     pick_level,
     resolve_scope,
 )
-
 
 # ---------------------------------------------------------------------------
 # Ratings + difficulty picker

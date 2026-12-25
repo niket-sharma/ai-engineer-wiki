@@ -28,6 +28,7 @@ from datetime import datetime
 from pathlib import Path
 
 from interview import _load_prompt, load_skill_ratings
+from wiki_tool import slugify
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WIKI_DIR = REPO_ROOT / "wiki"
@@ -500,18 +501,15 @@ def fetch_watchlist(watchlist: dict, seen_ids: set[str],
     return fresh
 
 
-def _slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.strip().lower()).strip("-")[:80]
-
-
 def save_item_to_raw(item: WatchItem, date: str,
                      auto_dir: Path | None = None) -> Path:
     auto_dir = auto_dir or AUTO_DIR
     auto_dir.mkdir(parents=True, exist_ok=True)
-    path = auto_dir / f"{date}-{_slugify(item.title) or 'item'}.md"
+    title_slug = slugify(item.title, max_len=80) or "item"
+    path = auto_dir / f"{date}-{title_slug}.md"
     counter = 2
     while path.exists():
-        path = auto_dir / f"{date}-{_slugify(item.title)}-{counter}.md"
+        path = auto_dir / f"{date}-{title_slug}-{counter}.md"
         counter += 1
     path.write_text(
         f"# {item.title}\n\n"
@@ -736,7 +734,7 @@ def run_maintain(
     if scored and maintainer is not None:
         print("== Step 4: draft pages ==")
         for verdict, item, raw_path in scored:
-            slug = _slugify(verdict.get("topic_slug") or item.title)
+            slug = slugify(verdict.get("topic_slug") or item.title, max_len=80)
             if not slug:
                 continue
             page_rel = f"wiki/concepts/{slug}.md"

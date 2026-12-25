@@ -143,67 +143,19 @@ def classify_level(question: str, sub_num: int) -> str:
 def rewrite_xrefs_to_wikilinks(text: str) -> str:
     """Convert (→ ...) refs into [[guide-XX#sec-Y-Z]] wikilinks outside code fences."""
 
-    def _replace_match(m: re.Match[str]) -> str:
-        raw = m.group(1).strip()
-        tokens = [t.strip() for t in raw.split(",") if t.strip()]
-        links: list[str] = []
-        expect_part_num = False
+    def _fmt_part(part_num: int, _label: str, anchor: str | None) -> str | None:
+        spec = ig.PART_SPECS.get(part_num)
+        if not spec:
+            return None
+        return f"[[{spec.slug}#{anchor}]]" if anchor else f"[[{spec.slug}]]"
 
-        for tok in tokens:
-            q_match = re.fullmatch(r"20\.(\d+)\s+Q(\d+)", tok)
-            if q_match:
-                sub = int(q_match.group(1))
-                q_num = int(q_match.group(2))
-                pspec = ig.PRACTICE_SPECS.get(sub)
-                links.append(f"[[{pspec.slug}#q-{q_num}]]" if pspec else tok)
-                expect_part_num = False
-                continue
+    def _fmt_practice(sub_num: int, _label: str, q_num: int | None) -> str | None:
+        pspec = ig.PRACTICE_SPECS.get(sub_num)
+        if not pspec:
+            return None
+        return f"[[{pspec.slug}#q-{q_num}]]" if q_num is not None else f"[[{pspec.slug}]]"
 
-            p_match = re.fullmatch(r"Part\s+(\d+)", tok)
-            if p_match:
-                p_num = int(p_match.group(1))
-                spec = ig.PART_SPECS.get(p_num)
-                links.append(f"[[{spec.slug}]]" if spec else tok)
-                expect_part_num = True
-                continue
-
-            if expect_part_num and re.fullmatch(r"\d+", tok):
-                p_num = int(tok)
-                spec = ig.PART_SPECS.get(p_num)
-                links.append(f"[[{spec.slug}]]" if spec else tok)
-                continue
-
-            range_match = re.fullmatch(r"(\d+)\.(\d+)[–-](\d+)\.(\d+)", tok)
-            if range_match:
-                p_num = int(range_match.group(1))
-                sec_start = int(range_match.group(2))
-                spec = ig.PART_SPECS.get(p_num)
-                links.append(f"[[{spec.slug}#sec-{p_num}-{sec_start}]]" if spec else tok)
-                expect_part_num = False
-                continue
-
-            sec_match = re.fullmatch(r"(\d+)\.(\d+)", tok)
-            if sec_match:
-                p_num = int(sec_match.group(1))
-                sec_num = int(sec_match.group(2))
-                if p_num == 20:
-                    pspec = ig.PRACTICE_SPECS.get(sec_num)
-                    links.append(f"[[{pspec.slug}]]" if pspec else tok)
-                else:
-                    spec = ig.PART_SPECS.get(p_num)
-                    links.append(f"[[{spec.slug}#sec-{p_num}-{sec_num}]]" if spec else tok)
-                expect_part_num = False
-                continue
-
-            links.append(tok)
-            expect_part_num = False
-
-        return f"(see {', '.join(links)})"
-
-    out: list[str] = []
-    for line, in_fence in ig._iter_fence_aware(text.splitlines()):
-        out.append(line if in_fence else ig.XREF_RE.sub(_replace_match, line))
-    return "\n".join(out)
+    return ig.rewrite_xrefs_with(text, format_part=_fmt_part, format_practice=_fmt_practice)
 
 
 def load_existing_human_questions(qa_dir: Path) -> list[tuple[str, str]]:

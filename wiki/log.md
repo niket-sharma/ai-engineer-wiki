@@ -68,3 +68,6 @@ IMPORT-QA: imported 595 practice questions (Part 20) + 80 rapid-fire Q&A (Part 1
 
 ## [OP] 2026-12-13 02:28
 CROSSLINK: added scripts/crosslink_map.yaml and scripts/crosslink.py; applied two-way links across 63 concept/system-design pages and 16 guide chapters; wired ASSESS reports to link weak concepts to guide revision anchors.
+
+## [OP] 2026-12-24 03:16
+ASSETS: moved LLM_Engineering_Interview_Guide.pdf to wiki/assets/ for direct GitHub Pages hosting and added shareable PDF links in README.md and wiki/guide/index.md (via scripts/import_guide.py).

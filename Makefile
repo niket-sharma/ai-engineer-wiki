@@ -45,8 +45,8 @@ audit:
 	cd agent && python -c "from wiki_tool import audit_wiki; print(audit_wiki())"
 
 lint:
-	ruff check agent/
-	python3 -m compileall -q agent/
+	ruff check agent/ scripts/ tests/
+	python3 -m compileall -q agent/ scripts/
 
 test:
 	pytest tests/ -v

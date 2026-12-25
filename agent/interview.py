@@ -23,6 +23,8 @@ from dataclasses import dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from wiki_tool import slugify as _slugify
+
 REPO_ROOT = Path(__file__).resolve().parent.parent
 WIKI_DIR = REPO_ROOT / "wiki"
 STATE_DIR = REPO_ROOT / "state"
@@ -126,10 +128,6 @@ def _fm_list(fm: str, key: str) -> list[str]:
 
 def _link_slugs(values: list[str]) -> list[str]:
     return [re.sub(r"[\[\]]", "", v).strip().lower() for v in values]
-
-
-def _slugify(text: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", text.strip().lower()).strip("-")
 
 
 def resolve_scope(

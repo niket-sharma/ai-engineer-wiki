@@ -27,6 +27,11 @@ def _read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
+def slugify(text: str, max_len: int | None = None) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", text.strip().lower()).strip("-")
+    return slug[:max_len] if max_len is not None else slug
+
+
 def _normalize_slug(value: str) -> str:
     slug = value.split("|", 1)[0].split("#", 1)[0]
     return slug.strip().removesuffix(".md").lower()
@@ -275,8 +280,27 @@ def _strip_code(text: str) -> str:
     return "\n".join(out)
 
 
+_CONTRADICTION_RE = re.compile(
+    r"(?:^>\s*⚠️?\s*CONTRADICTION\b|\bCONTRADICTION\s*:)", re.IGNORECASE
+)
+_MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#\s]+?\.md)(?:#[^)]+)?\)")
+_ORPHAN_SKIP_FILES = {"index.md", "obsidian-dashboards.md"}
+_INDEX_LINKED_SUBDIRS = {"qa", "cheatsheets"}
+
+
 def _all_wiki_links(text: str) -> list[str]:
     return re.findall(r"\[\[([^\]]+)\]\]", _strip_code(text))
+
+
+def _all_md_slugs(text: str) -> list[str]:
+    slugs: list[str] = []
+    for target in _MD_LINK_RE.findall(_strip_code(text)):
+        if "://" in target:
+            continue
+        stem = Path(target).stem.lower()
+        if stem and stem != "index":
+            slugs.append(stem)
+    return slugs
 
 
 def _iter_wiki_markdown() -> Iterable[Path]:
@@ -302,7 +326,7 @@ def audit_wiki() -> str:
         text = _read_text(path)
 
         for i, line in enumerate(text.splitlines(), start=1):
-            if "CONTRADICTION" in line.upper():
+            if _CONTRADICTION_RE.search(line):
                 contradiction_entries.append(f"- {rel}:{i} {line.strip()}")
 
         for link in _all_wiki_links(text):
@@ -314,6 +338,10 @@ def audit_wiki() -> str:
             else:
                 missing_links.setdefault(slug, set()).add(rel)
 
+        for slug in _all_md_slugs(text):
+            if slug in inbound:
+                inbound[slug] += 1
+
         fm = _extract_frontmatter_info(text)
         if fm.status == "stub":
             stub_pages.append(rel)
@@ -322,11 +350,24 @@ def audit_wiki() -> str:
             if fm.last_updated < (date.today() - timedelta(days=60)):
                 stale_high_priority.append(f"- {rel} (last_updated={fm.last_updated.isoformat()})")
 
-    orphan_pages = [
-        p.relative_to(REPO_ROOT).as_posix()
-        for p in pages
-        if p.name != "index.md" and inbound.get(p.stem.lower(), 0) == 0
-    ]
+    # Leaf reference hubs (qa/, cheatsheets/) are linked from wiki/index.md.
+    index_slugs: set[str] = set()
+    if INDEX_PATH.exists():
+        index_text = _read_text(INDEX_PATH)
+        index_slugs.update(_normalize_slug(link) for link in _all_wiki_links(index_text))
+        index_slugs.update(_all_md_slugs(index_text))
+
+    orphan_pages: list[str] = []
+    for p in pages:
+        rel_parts = p.relative_to(WIKI_DIR).parts
+        if p.name in _ORPHAN_SKIP_FILES or (rel_parts and rel_parts[0] == "reports"):
+            continue
+        slug = p.stem.lower()
+        if inbound.get(slug, 0) > 0:
+            continue
+        if rel_parts and rel_parts[0] in _INDEX_LINKED_SUBDIRS and slug in index_slugs:
+            continue
+        orphan_pages.append(p.relative_to(REPO_ROOT).as_posix())
 
     missing_pages_lines: list[str] = []
     for slug, refs in sorted(missing_links.items()):

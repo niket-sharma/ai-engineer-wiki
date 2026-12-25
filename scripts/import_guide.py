@@ -16,6 +16,7 @@ import argparse
 import math
 import re
 import sys
+from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -190,8 +191,17 @@ def _practice_link(sub_num: int, in_practice: bool) -> str | None:
     return f"{prefix}{spec.slug}.md"
 
 
-def rewrite_xrefs(text: str, *, in_practice: bool) -> str:
-    """Convert all (→ ...) cross-references into relative Markdown links."""
+def rewrite_xrefs_with(
+    text: str,
+    *,
+    format_part: Callable[[int, str, str | None], str | None],
+    format_practice: Callable[[int, str, int | None], str | None],
+) -> str:
+    """Rewrite all (→ ...) cross-references outside code fences using custom link formatters.
+
+    - ``format_part(part_num, label, anchor)`` formats a part or section link.
+    - ``format_practice(sub_num, label, q_num)`` formats a Part 20 practice/question link.
+    """
 
     def _replace_match(m: re.Match[str]) -> str:
         raw = m.group(1).strip()
@@ -203,13 +213,8 @@ def rewrite_xrefs(text: str, *, in_practice: bool) -> str:
             # Example: "20.12 Q36"
             q_match = re.fullmatch(r"20\.(\d+)\s+Q(\d+)", tok)
             if q_match:
-                sub_num = int(q_match.group(1))
-                q_num = int(q_match.group(2))
-                href = _practice_link(sub_num, in_practice)
-                if href:
-                    links.append(f"[20.{sub_num} Q{q_num}]({href}#q-{q_num})")
-                else:
-                    links.append(tok)
+                sub_num, q_num = int(q_match.group(1)), int(q_match.group(2))
+                links.append(format_practice(sub_num, f"20.{sub_num} Q{q_num}", q_num) or tok)
                 expect_part_num = False
                 continue
 
@@ -217,39 +222,32 @@ def rewrite_xrefs(text: str, *, in_practice: bool) -> str:
             p_match = re.fullmatch(r"Part\s+(\d+)", tok)
             if p_match:
                 p_num = int(p_match.group(1))
-                href = _part_link(p_num, in_practice)
-                links.append(f"[Part {p_num}]({href})" if href else tok)
+                links.append(format_part(p_num, f"Part {p_num}", None) or tok)
                 expect_part_num = True
                 continue
 
             # Continuation of "Part 2, 5"
             if expect_part_num and re.fullmatch(r"\d+", tok):
                 p_num = int(tok)
-                href = _part_link(p_num, in_practice)
-                links.append(f"[Part {p_num}]({href})" if href else tok)
+                links.append(format_part(p_num, f"Part {p_num}", None) or tok)
                 continue
 
             # Section range: "2.1–2.3" or "7.4-7.6"
             range_match = re.fullmatch(r"(\d+)\.(\d+)[–-](\d+)\.(\d+)", tok)
             if range_match:
-                p_num = int(range_match.group(1))
-                sec_start = int(range_match.group(2))
-                href = _part_link(p_num, in_practice)
-                links.append(f"[{tok}]({href}#sec-{p_num}-{sec_start})" if href else tok)
+                p_num, sec_start = int(range_match.group(1)), int(range_match.group(2))
+                links.append(format_part(p_num, tok, f"sec-{p_num}-{sec_start}") or tok)
                 expect_part_num = False
                 continue
 
-            # Single section: "7.3"
+            # Single section: "7.3" or "20.5"
             sec_match = re.fullmatch(r"(\d+)\.(\d+)", tok)
             if sec_match:
-                p_num = int(sec_match.group(1))
-                sec_num = int(sec_match.group(2))
+                p_num, sec_num = int(sec_match.group(1)), int(sec_match.group(2))
                 if p_num == 20:
-                    href = _practice_link(sec_num, in_practice)
-                    links.append(f"[{tok}]({href})" if href else tok)
+                    links.append(format_practice(sec_num, tok, None) or tok)
                 else:
-                    href = _part_link(p_num, in_practice)
-                    links.append(f"[{tok}]({href}#sec-{p_num}-{sec_num})" if href else tok)
+                    links.append(format_part(p_num, tok, f"sec-{p_num}-{sec_num}") or tok)
                 expect_part_num = False
                 continue
 
@@ -260,11 +258,26 @@ def rewrite_xrefs(text: str, *, in_practice: bool) -> str:
 
     out_lines: list[str] = []
     for line, in_fence in _iter_fence_aware(text.splitlines()):
-        if in_fence:
-            out_lines.append(line)
-        else:
-            out_lines.append(XREF_RE.sub(_replace_match, line))
+        out_lines.append(line if in_fence else XREF_RE.sub(_replace_match, line))
     return "\n".join(out_lines)
+
+
+def rewrite_xrefs(text: str, *, in_practice: bool) -> str:
+    """Convert all (→ ...) cross-references into relative Markdown links."""
+
+    def _fmt_part(part_num: int, label: str, anchor: str | None) -> str | None:
+        href = _part_link(part_num, in_practice)
+        if not href:
+            return None
+        return f"[{label}]({href}#{anchor})" if anchor else f"[{label}]({href})"
+
+    def _fmt_practice(sub_num: int, label: str, q_num: int | None) -> str | None:
+        href = _practice_link(sub_num, in_practice)
+        if not href:
+            return None
+        return f"[{label}]({href}#q-{q_num})" if q_num is not None else f"[{label}]({href})"
+
+    return rewrite_xrefs_with(text, format_part=_fmt_part, format_practice=_fmt_practice)
 
 
 def insert_section_anchors(text: str, part_num: int) -> str:
@@ -492,7 +505,7 @@ def _build_guide_index(
 
 > **Structured for fast revision and active recall:** {len(ordered_parts)} topic chapters (~{total_min} min total reading), **80 rapid-fire flashcards**, **14 coding drills**, and **{total_q} practice interview questions** with collapsible answers.
 >
-> Prefer one file for `Ctrl+F` or offline reading? Open the canonical single-file source at [`{SOURCE_REL}`](https://github.com/niket-sharma/ai-engineer-wiki/blob/main/{SOURCE_REL}).
+> Prefer one file for `Ctrl+F`, offline reading, or printing? Open the **[127-page PDF](../assets/LLM_Engineering_Interview_Guide.pdf)** or view the canonical Markdown source at [`{SOURCE_REL}`](https://github.com/niket-sharma/ai-engineer-wiki/blob/main/{SOURCE_REL}).
 
 ---
 

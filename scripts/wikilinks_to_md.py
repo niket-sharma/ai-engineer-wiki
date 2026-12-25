@@ -152,7 +152,9 @@ def convert_file(
     if converted == text:
         return 0
 
-    changes = sum(1 for a, b in zip(text.splitlines(), converted.splitlines()) if a != b)
+    changes = sum(
+        1 for a, b in zip(text.splitlines(), converted.splitlines(), strict=False) if a != b
+    )
     rel_display = (
         path.relative_to(REPO_ROOT).as_posix()
         if path.is_relative_to(REPO_ROOT)

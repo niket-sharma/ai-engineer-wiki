@@ -5,9 +5,8 @@ touches the real wiki/, state/, or raw/ trees.
 """
 import json
 
-import pytest
-
 import maintain
+import pytest
 from maintain import (
     ChangelogEntry,
     PageBudget,

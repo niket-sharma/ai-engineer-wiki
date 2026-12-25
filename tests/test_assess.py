@@ -10,11 +10,10 @@ import json
 import re
 
 import pytest
-
 from assess import (
-    Grade,
     K_EARLY,
     K_LATE,
+    Grade,
     append_assessment_log,
     assess_transcript,
     elo_update,

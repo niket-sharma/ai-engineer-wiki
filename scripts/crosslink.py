@@ -130,14 +130,8 @@ def update_guide_page(text: str, sec_to_concepts: dict[str, list[str]]) -> str:
         if not anchor_m:
             continue
 
-        # Find start of next numbered section or bottom nav separator `---`
-        search_from = anchor_m.end()
-        boundary = re.search(
-            r'^(?:<a id="sec-\d+-\d+"></a>|##\s+|---\s*$)',
-            clean[search_from:],
-            flags=re.MULTILINE,
-        )
         # Skip the heading line immediately after the anchor
+        search_from = anchor_m.end()
         first_nl = clean.find("\n", search_from + 1)
         heading_end = clean.find("\n", first_nl + 1) if first_nl != -1 else len(clean)
         if heading_end == -1:

@@ -13,7 +13,7 @@ status: current
 
 > **Structured for fast revision and active recall:** 19 topic chapters (~71 min total reading), **80 rapid-fire flashcards**, **14 coding drills**, and **595 practice interview questions** with collapsible answers.
 >
-> Prefer one file for `Ctrl+F` or offline reading? Open the canonical single-file source at [`raw/guide/ai-engineering-interview-revision-guide.md`](https://github.com/niket-sharma/ai-engineer-wiki/blob/main/raw/guide/ai-engineering-interview-revision-guide.md).
+> Prefer one file for `Ctrl+F`, offline reading, or printing? Open the **[127-page PDF](../assets/LLM_Engineering_Interview_Guide.pdf)** or view the canonical Markdown source at [`raw/guide/ai-engineering-interview-revision-guide.md`](https://github.com/niket-sharma/ai-engineer-wiki/blob/main/raw/guide/ai-engineering-interview-revision-guide.md).
 
 ---
 

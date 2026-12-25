@@ -110,13 +110,21 @@ with interview_tab:
             weakest = st.checkbox("My weakest topics instead")
         with col2:
             style = st.selectbox("Style", STYLES, index=0)
-            _COMPANY_PRESETS = ["(none)", "capital-one", "massmutual",
-                                "fidelity", "exxon", "other…"]
-            _preset = st.radio("Company", _COMPANY_PRESETS, horizontal=True,
-                               index=0)
-            company = (st.text_input("Company slug", placeholder="e.g. google")
-                       if _preset == "other…"
-                       else ("" if _preset == "(none)" else _preset))
+            _companies_dir = REPO_ROOT / "wiki" / "companies"
+            _available_companies = (
+                sorted(p.stem for p in _companies_dir.glob("*.md"))
+                if _companies_dir.is_dir()
+                else []
+            )
+            if _available_companies:
+                _preset = st.selectbox(
+                    "Company (optional)", ["(none)", *_available_companies], index=0
+                )
+                company = "" if _preset == "(none)" else _preset
+            else:
+                company = st.text_input(
+                    "Company slug (optional)", placeholder="only if wiki/companies/<slug>.md exists"
+                )
         with col3:
             n_questions = st.slider("Questions", 1, 15, 5)
             level = st.select_slider(
