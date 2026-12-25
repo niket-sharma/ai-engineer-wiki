@@ -1,0 +1,7849 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AI / LLM Engineering Interview Revision Guide, interlinked concept wiki, and adaptive mock-interview agent">
+      
+      
+      
+        <link rel="canonical" href="https://niket-sharma.github.io/ai-engineer-wiki/qa/multimodal-voice-qa/">
+      
+      
+        <link rel="prev" href="../agents-tool-use-qa/">
+      
+      
+        <link rel="next" href="../evaluation-qa/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Vision, Speech & Multimodal Q&A - AI Engineer Wiki</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#vision-speech-multimodal-qa" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Engineer Wiki" class="md-header__button md-logo" aria-label="AI Engineer Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Engineer Wiki
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Vision, Speech & Multimodal Q&A
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/niket-sharma/ai-engineer-wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    niket-sharma/ai-engineer-wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Revision Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Wiki Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/attention-mechanism/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../system-design/embedding-service-design/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  System Design
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../rapid-fire-qa/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Q&A Bank
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../cheatsheets/acronyms/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Cheatsheets
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Engineer Wiki" class="md-nav__button md-logo" aria-label="AI Engineer Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Engineer Wiki
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/niket-sharma/ai-engineer-wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    niket-sharma/ai-engineer-wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Revision Guide
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Revision Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations & Training
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations & Training
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-01-ml-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. ML Foundations
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-02-transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Transformers
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-03-tokenization-embeddings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Tokenization & Embeddings
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-04-pretraining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Pretraining at Scale
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-05-post-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Post-training (RLHF/DPO/GRPO)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-06-peft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. PEFT (LoRA/QLoRA)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, RAG & Agents
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inference, RAG & Agents
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-07-inference-serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Inference & Serving
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-08-prompt-context-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Prompt & Context Engineering
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-09-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. RAG
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-10-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Agents & Tool Use
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production & Frontier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Production & Frontier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-11-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-12-safety-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Safety & Security
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-13-llmops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. LLMOps
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-14-reasoning-multimodal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Reasoning & Multimodality
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Rounds & Cram
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interview Rounds & Cram
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-15-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. System Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-16-coding-drills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Coding Drills
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-17-cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Formula Cheat Sheet
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-18-rapid-fire-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Rapid-Fire Q&A (80)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-19-behavioral-study-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Behavioral & Study Plan
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/practice/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Bank (595 Qs)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_6" id="__nav_1_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Practice Bank (595 Qs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-01-core-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.1 Core LLM
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-02-prompting-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.2 Prompting & Context
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-03-fine-tuning-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.3 Fine-Tuning & Alignment
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-04-inference-serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.4 Serving & Scale
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-05-rag-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.5 Retrieval & RAG
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-06-embeddings-vector-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.6 Embeddings & Vector Search
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-07-agents-tool-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.7 Agents & Tool Use
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-08-multimodal-voice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.8 Multimodal & Voice
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-09-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.9 Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-10-safety-governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.10 Safety & Governance
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-11-production-llmops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.11 Production LLMOps
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-12-design-rounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.12 Design Rounds
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-13-coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.13 Hands-On Coding
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-14-judgment-behavioral/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.14 Judgment & Behavioral
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wiki Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers & Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers & Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/attention-mechanism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attention Mechanism
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/flash-attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flash Attention
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/positional-encoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positional Encoding
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/transformer-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformer Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training & Alignment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Training & Alignment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/distributed-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Training
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/dpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DPO
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/gradient-checkpointing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient Checkpointing
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/grpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRPO
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/learning-rate-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Rate Schedules
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/lora-qlora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LoRA & QLoRA
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/mixed-precision-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mixed Precision Training
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/optimizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimizers
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ppo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPO
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/pytorch-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyTorch Internals
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rlhf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RLHF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference & Serving
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inference & Serving
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/continuous-batching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Batching
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/kv-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/cost-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Cost Optimization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/model-routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Routing
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/paged-attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paged Attention
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/quantization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/speculative-decoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Decoding
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tensor-parallelism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tensor Parallelism
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG & Retrieval
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RAG & Retrieval
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agentic-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic RAG
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/bm25-and-sparse-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BM25 and Sparse Retrieval
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/chunking-strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chunking Strategies
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/embedding-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/embedding-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding Models
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/hybrid-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid Search
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/query-rewriting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Rewriting
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rag-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rag-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG Systems
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/reranking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reranking
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/vector-databases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Databases
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents & Prompting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agents & Prompting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agent-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Architectures
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agent-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agent-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Memory
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/chain-of-thought/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chain-of-Thought Prompting
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/function-calling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Function Calling
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/langgraph-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LangGraph & Agents
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/mcp-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Protocol
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/multi-agent-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Agent Systems
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Engineering
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/structured-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structured Output Generation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tool-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Use
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation, Safety & Ops
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Evaluation, Safety & Ops
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ab-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A/B Testing & Experimentation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/llm-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/observability-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Observability
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/interpretability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Interpretability
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/model-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Monitoring & Drift Detection
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/offline-vs-online-eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offline vs Online Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/prompt-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Injection
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/safety-and-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safety and Guardrails
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classic ML & Algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classic ML & Algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/bayesian-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Methods
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/causal-inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Causal Inference
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/dynamic-programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/feature-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Engineering
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient Boosting
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/heap-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heap & Priority Queue Patterns
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/imbalanced-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imbalanced Classification
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Series Analysis
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/two-pointers-sliding-window/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Pointers & Sliding Window
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/embedding-service-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding Service Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/feature-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Store Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/llm-serving-infra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Serving Infrastructure
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/ml-feature-pipeline-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML Feature Pipeline Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/ml-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML Platform Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/rag-pipeline-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG Pipeline Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/recommendation-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recommendation System Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/search-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search System Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A Bank
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Q&A Bank
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rapid-fire-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rapid-Fire Q&A (80 Questions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-core-concepts-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core LLM Concepts Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transformers-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompting-context-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompting & Context Engineering Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-tuning-alignment-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fine-Tuning & Alignment Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RL & Alignment Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inference-serving-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, Serving & Scale Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG & Retrieval Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-retrieval-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrieval & RAG Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../embeddings-vector-search-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embeddings & Vector Search Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents & Orchestration Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents-tool-use-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents & Tool Use Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision, Speech & Multimodal Q&A
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision, Speech & Multimodal Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#l1-foundations-recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L1 — Foundations &amp; Recall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L1 — Foundations &amp; Recall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q3-what-is-an-image-embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. What is an image embedding?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-what-are-the-main-architecture-patterns-for-multimodal-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. What are the main architecture patterns for multimodal models?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-what-is-speculative-pre-emptive-generation-in-a-voice-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. What is speculative (pre-emptive) generation in a voice agent?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-what-is-ssml-and-what-can-you-control-with-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. What is SSML, and what can you control with it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q39-what-is-visual-question-answering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q39. What is visual question answering?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-applied-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 — Applied &amp; Mechanism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L2 — Applied &amp; Mechanism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-how-do-multimodal-models-handle-different-kinds-of-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. How do multimodal models handle different kinds of input?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-how-does-a-vision-language-model-see-an-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. How does a vision-language model see an image?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-how-was-clip-trained-and-why-is-it-everywhere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. How was CLIP trained, and why is it everywhere?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-how-do-diffusion-models-generate-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. How do diffusion models generate images?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-how-do-modern-text-to-speech-systems-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. How do modern text-to-speech systems work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-how-does-whisper-transcribe-speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. How does Whisper transcribe speech?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-break-down-the-latency-budget-of-a-real-time-voice-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. Break down the latency budget of a real-time voice agent.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-how-does-a-voice-agent-know-the-user-has-finished-talking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. How does a voice agent know the user has finished talking?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-why-does-sending-text-to-tts-sentence-by-sentence-reduce-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. Why does sending text to TTS sentence by sentence reduce latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-how-do-filler-phrases-hide-tool-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. How do filler phrases hide tool latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-how-should-a-voice-agent-handle-a-tool-call-that-takes-a-long-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. How should a voice agent handle a tool call that takes a long time?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-how-does-a-voice-agents-system-prompt-differ-from-a-text-chatbots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. How does a voice agent's system prompt differ from a text chatbot's?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-how-does-tool-calling-work-inside-a-voice-conversation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. How does tool calling work inside a voice conversation?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-how-do-you-capture-dates-phone-numbers-and-addresses-accurately-by-voice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. How do you capture dates, phone numbers and addresses accurately by voice?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19-how-do-you-get-tts-to-say-names-brands-and-acronyms-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. How do you get TTS to say names, brands and acronyms correctly?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20-how-do-you-improve-speech-recognition-on-domain-vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20. How do you improve speech recognition on domain vocabulary?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q21-how-do-you-make-a-voice-agent-robust-to-accents-and-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21. How do you make a voice agent robust to accents and noise?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22-how-do-you-handle-callers-who-switch-languages-mid-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22. How do you handle callers who switch languages mid-call?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23-how-can-a-voice-agent-detect-emotion-and-adjust-its-tone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23. How can a voice agent detect emotion and adjust its tone?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q24-how-should-a-voice-agent-cope-with-transcription-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24. How should a voice agent cope with transcription errors?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q25-how-do-you-support-barge-in-where-the-user-interrupts-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25. How do you support barge-in, where the user interrupts the agent?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26-cascaded-asr-llm-tts-vs-native-speech-to-speech-what-are-the-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26. Cascaded ASR → LLM → TTS vs native speech-to-speech: what are the trade-offs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27-half-duplex-vs-full-duplex-voice-agents-whats-the-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27. Half-duplex vs full-duplex voice agents: what's the difference?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28-webrtc-or-websocket-for-a-voice-agent-and-why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. WebRTC or WebSocket for a voice agent, and why?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q29-what-do-sip-and-rtp-each-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29. What do SIP and RTP each do?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q30-why-is-speech-recognition-worse-on-phone-calls-and-how-do-you-compensate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q30. Why is speech recognition worse on phone calls, and how do you compensate?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q31-how-does-an-outbound-calling-system-tell-voicemail-from-a-live-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q31. How does an outbound calling system tell voicemail from a live person?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q32-which-metrics-would-you-track-for-a-voice-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q32. Which metrics would you track for a voice agent?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q33-how-does-multimodal-rag-differ-from-text-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q33. How does multimodal RAG differ from text RAG?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q34-how-would-you-build-a-system-that-understands-both-images-and-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q34. How would you build a system that understands both images and text?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q35-how-do-shared-embedding-spaces-enable-cross-modal-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q35. How do shared embedding spaces enable cross-modal search?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q36-how-do-you-evaluate-multimodal-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q36. How do you evaluate multimodal systems?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q37-what-makes-real-time-multimodal-processing-hard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q37. What makes real-time multimodal processing hard?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q38-how-do-ai-systems-understand-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q38. How do AI systems understand video?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q40-how-do-models-understand-documents-where-layout-carries-meaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q40. How do models understand documents where layout carries meaning?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q41-how-do-you-fine-tune-a-vision-language-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q41. How do you fine-tune a vision-language model?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q42-what-drives-latency-and-cost-in-multimodal-production-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q42. What drives latency and cost in multimodal production systems?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q43-how-do-you-moderate-content-that-mixes-images-audio-and-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q43. How do you moderate content that mixes images, audio and text?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q44-how-do-current-text-to-video-models-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q44. How do current text-to-video models work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q45-early-fusion-vs-late-fusion-whats-the-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q45. Early fusion vs late fusion: what's the difference?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-scenarios-system-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L3 — Scenarios &amp; System Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L3 — Scenarios &amp; System Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q46-scenario-the-vision-language-model-describes-things-that-arent-in-the-image-how-do-you-fix-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q46. Scenario: the vision-language model describes things that aren't in the image. How do you fix it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q47-scenario-a-vlm-handles-single-images-well-but-fails-on-long-multi-page-documents-what-do-you-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q47. Scenario: a VLM handles single images well but fails on long multi-page documents. What do you change?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q48-scenario-a-multimodal-model-answers-from-the-text-and-ignores-the-image-how-do-you-fix-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q48. Scenario: a multimodal model answers from the text and ignores the image. How do you fix it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q49-scenario-the-image-model-ignores-precise-layout-or-control-instructions-how-do-you-get-more-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q49. Scenario: the image model ignores precise layout or control instructions. How do you get more control?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q50-scenario-generated-images-are-sharp-but-all-look-alike-how-do-you-restore-diversity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q50. Scenario: generated images are sharp but all look alike. How do you restore diversity?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q51-scenario-image-generation-is-too-slow-how-do-you-speed-up-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q51. Scenario: image generation is too slow. How do you speed up sampling?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measuring Quality & Evaluation Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../safety-governance-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safety, Privacy & Governance Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mlops-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLOps Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../production-llmops-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running LLMs in Production (LLMOps) Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system-design-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-rounds-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM System Design Rounds Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hands-On AI Engineering Coding Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavioral-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavioral Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../judgment-behavioral-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Judgment & Behavioral Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/acronyms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acronyms Cheatsheet
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/complexity-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm Complexity Guide
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/math-and-notation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math & Notation Cheatsheet
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#l1-foundations-recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L1 — Foundations &amp; Recall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L1 — Foundations &amp; Recall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q3-what-is-an-image-embedding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. What is an image embedding?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-what-are-the-main-architecture-patterns-for-multimodal-models" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. What are the main architecture patterns for multimodal models?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-what-is-speculative-pre-emptive-generation-in-a-voice-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. What is speculative (pre-emptive) generation in a voice agent?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-what-is-ssml-and-what-can-you-control-with-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. What is SSML, and what can you control with it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q39-what-is-visual-question-answering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q39. What is visual question answering?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-applied-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 — Applied &amp; Mechanism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L2 — Applied &amp; Mechanism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-how-do-multimodal-models-handle-different-kinds-of-input" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. How do multimodal models handle different kinds of input?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q2-how-does-a-vision-language-model-see-an-image" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. How does a vision-language model see an image?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-how-was-clip-trained-and-why-is-it-everywhere" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. How was CLIP trained, and why is it everywhere?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-how-do-diffusion-models-generate-images" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. How do diffusion models generate images?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-how-do-modern-text-to-speech-systems-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. How do modern text-to-speech systems work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-how-does-whisper-transcribe-speech" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. How does Whisper transcribe speech?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-break-down-the-latency-budget-of-a-real-time-voice-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. Break down the latency budget of a real-time voice agent.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-how-does-a-voice-agent-know-the-user-has-finished-talking" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. How does a voice agent know the user has finished talking?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-why-does-sending-text-to-tts-sentence-by-sentence-reduce-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. Why does sending text to TTS sentence by sentence reduce latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-how-do-filler-phrases-hide-tool-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. How do filler phrases hide tool latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-how-should-a-voice-agent-handle-a-tool-call-that-takes-a-long-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. How should a voice agent handle a tool call that takes a long time?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-how-does-a-voice-agents-system-prompt-differ-from-a-text-chatbots" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. How does a voice agent's system prompt differ from a text chatbot's?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-how-does-tool-calling-work-inside-a-voice-conversation" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. How does tool calling work inside a voice conversation?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-how-do-you-capture-dates-phone-numbers-and-addresses-accurately-by-voice" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. How do you capture dates, phone numbers and addresses accurately by voice?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19-how-do-you-get-tts-to-say-names-brands-and-acronyms-correctly" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. How do you get TTS to say names, brands and acronyms correctly?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20-how-do-you-improve-speech-recognition-on-domain-vocabulary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20. How do you improve speech recognition on domain vocabulary?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q21-how-do-you-make-a-voice-agent-robust-to-accents-and-noise" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21. How do you make a voice agent robust to accents and noise?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22-how-do-you-handle-callers-who-switch-languages-mid-call" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22. How do you handle callers who switch languages mid-call?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23-how-can-a-voice-agent-detect-emotion-and-adjust-its-tone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23. How can a voice agent detect emotion and adjust its tone?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q24-how-should-a-voice-agent-cope-with-transcription-errors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24. How should a voice agent cope with transcription errors?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q25-how-do-you-support-barge-in-where-the-user-interrupts-the-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25. How do you support barge-in, where the user interrupts the agent?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26-cascaded-asr-llm-tts-vs-native-speech-to-speech-what-are-the-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26. Cascaded ASR → LLM → TTS vs native speech-to-speech: what are the trade-offs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27-half-duplex-vs-full-duplex-voice-agents-whats-the-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27. Half-duplex vs full-duplex voice agents: what's the difference?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28-webrtc-or-websocket-for-a-voice-agent-and-why" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. WebRTC or WebSocket for a voice agent, and why?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q29-what-do-sip-and-rtp-each-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29. What do SIP and RTP each do?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q30-why-is-speech-recognition-worse-on-phone-calls-and-how-do-you-compensate" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q30. Why is speech recognition worse on phone calls, and how do you compensate?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q31-how-does-an-outbound-calling-system-tell-voicemail-from-a-live-person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q31. How does an outbound calling system tell voicemail from a live person?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q32-which-metrics-would-you-track-for-a-voice-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q32. Which metrics would you track for a voice agent?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q33-how-does-multimodal-rag-differ-from-text-rag" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q33. How does multimodal RAG differ from text RAG?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q34-how-would-you-build-a-system-that-understands-both-images-and-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q34. How would you build a system that understands both images and text?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q35-how-do-shared-embedding-spaces-enable-cross-modal-search" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q35. How do shared embedding spaces enable cross-modal search?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q36-how-do-you-evaluate-multimodal-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q36. How do you evaluate multimodal systems?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q37-what-makes-real-time-multimodal-processing-hard" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q37. What makes real-time multimodal processing hard?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q38-how-do-ai-systems-understand-video" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q38. How do AI systems understand video?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q40-how-do-models-understand-documents-where-layout-carries-meaning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q40. How do models understand documents where layout carries meaning?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q41-how-do-you-fine-tune-a-vision-language-model" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q41. How do you fine-tune a vision-language model?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q42-what-drives-latency-and-cost-in-multimodal-production-systems" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q42. What drives latency and cost in multimodal production systems?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q43-how-do-you-moderate-content-that-mixes-images-audio-and-text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q43. How do you moderate content that mixes images, audio and text?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q44-how-do-current-text-to-video-models-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q44. How do current text-to-video models work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q45-early-fusion-vs-late-fusion-whats-the-difference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q45. Early fusion vs late fusion: what's the difference?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-scenarios-system-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L3 — Scenarios &amp; System Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L3 — Scenarios &amp; System Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q46-scenario-the-vision-language-model-describes-things-that-arent-in-the-image-how-do-you-fix-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q46. Scenario: the vision-language model describes things that aren't in the image. How do you fix it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q47-scenario-a-vlm-handles-single-images-well-but-fails-on-long-multi-page-documents-what-do-you-change" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q47. Scenario: a VLM handles single images well but fails on long multi-page documents. What do you change?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q48-scenario-a-multimodal-model-answers-from-the-text-and-ignores-the-image-how-do-you-fix-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q48. Scenario: a multimodal model answers from the text and ignores the image. How do you fix it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q49-scenario-the-image-model-ignores-precise-layout-or-control-instructions-how-do-you-get-more-control" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q49. Scenario: the image model ignores precise layout or control instructions. How do you get more control?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q50-scenario-generated-images-are-sharp-but-all-look-alike-how-do-you-restore-diversity" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q50. Scenario: generated images are sharp but all look alike. How do you restore diversity?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q51-scenario-image-generation-is-too-slow-how-do-you-speed-up-sampling" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q51. Scenario: image generation is too slow. How do you speed up sampling?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">multimodal</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">qa</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">reasoning</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">speech</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">vision</span>
+      
+    
+  </nav>
+
+
+  
+    <a href="https://github.com/niket-sharma/ai-engineer-wiki/edit/main/wiki/qa/multimodal-voice-qa.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="vision-speech-multimodal-qa">Vision, Speech &amp; Multimodal Q&amp;A<a class="headerlink" href="#vision-speech-multimodal-qa" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Imported from <code>raw/guide/ai-engineering-interview-revision-guide.md</code> (Section 20.8). For collapsible flashcards, see <a href="../../guide/practice/practice-08-multimodal-voice/">practice-08-multimodal-voice</a>.</p>
+</blockquote>
+<hr />
+<h2 id="l1-foundations-recall">L1 — Foundations &amp; Recall<a class="headerlink" href="#l1-foundations-recall" title="Permanent link">&para;</a></h2>
+<h3 id="q3-what-is-an-image-embedding">Q3. What is an image embedding?<a class="headerlink" href="#q3-what-is-an-image-embedding" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> An image encoder (CNN or ViT) maps an image to a vector capturing its semantic content. With contrastive training on image–text pairs (CLIP), the vectors align with text embeddings so similar concepts are close across modalities. Used for image search, deduplication, classification and as VLM inputs.</p>
+<hr />
+<h3 id="q5-what-are-the-main-architecture-patterns-for-multimodal-models">Q5. What are the main architecture patterns for multimodal models?<a class="headerlink" href="#q5-what-are-the-main-architecture-patterns-for-multimodal-models" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> (1) Dual encoders with contrastive alignment (CLIP, SigLIP) for retrieval. (2) Encoder + projector + LLM (LLaVA-style) for understanding. (3) Cross-attention fusion (Flamingo: LLM layers cross-attend to visual features). (4) Query-based resamplers (BLIP-2 Q-Former). (5) Native early-fusion models that tokenize all modalities into one transformer (Chameleon, GPT-4o-style). (6) Diffusion models conditioned on text for generation.</p>
+<hr />
+<h3 id="q12-what-is-speculative-pre-emptive-generation-in-a-voice-agent">Q12. What is speculative (pre-emptive) generation in a voice agent?<a class="headerlink" href="#q12-what-is-speculative-pre-emptive-generation-in-a-voice-agent" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Starting LLM generation on the partial or interim transcript before the user is confirmed finished. If the final transcript matches (or nearly matches), the response is ready immediately; if the user keeps talking, the speculative output is discarded. It trades extra compute for lower perceived latency.</p>
+<hr />
+<h3 id="q18-what-is-ssml-and-what-can-you-control-with-it">Q18. What is SSML, and what can you control with it?<a class="headerlink" href="#q18-what-is-ssml-and-what-can-you-control-with-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Speech Synthesis Markup Language: XML tags that control TTS output, such as <code>&lt;break time="300ms"/&gt;</code> for pauses, <code>&lt;say-as interpret-as="telephone"&gt;</code> or "date" for formatting, <code>&lt;phoneme&gt;</code> for pronunciation, <code>&lt;prosody rate pitch volume&gt;</code> for delivery, and <code>&lt;emphasis&gt;</code>. Generate it from LLM output (or have the LLM emit it) where the TTS engine supports it.</p>
+<hr />
+<h3 id="q39-what-is-visual-question-answering">Q39. What is visual question answering?<a class="headerlink" href="#q39-what-is-visual-question-answering" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Answering natural-language questions about an image ("How many people are wearing hats?"). It requires combining visual perception with language understanding and reasoning. Modern VLMs handle it in general form; benchmarks include VQAv2, GQA, TextVQA, and document variants like DocVQA.</p>
+<hr />
+<hr />
+<h2 id="l2-applied-mechanism">L2 — Applied &amp; Mechanism<a class="headerlink" href="#l2-applied-mechanism" title="Permanent link">&para;</a></h2>
+<h3 id="q1-how-do-multimodal-models-handle-different-kinds-of-input">Q1. How do multimodal models handle different kinds of input?<a class="headerlink" href="#q1-how-do-multimodal-models-handle-different-kinds-of-input" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Models that understand or generate several modalities (text, images, audio, video). Each modality is turned into embeddings by a modality-specific encoder (ViT for images, audio encoders for speech), projected into a shared space or the LLM's token space, and processed jointly by a transformer. Native multimodal models tokenize all modalities and train jointly from the start. (see <a href="../../guide/guide-14-reasoning-multimodal/#sec-14-2">guide-14-reasoning-multimodal#sec-14-2</a>)</p>
+<hr />
+<h3 id="q2-how-does-a-vision-language-model-see-an-image">Q2. How does a vision-language model see an image?<a class="headerlink" href="#q2-how-does-a-vision-language-model-see-an-image" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> The image is resized and split into patches; a vision encoder (ViT, often CLIP/SigLIP-pretrained) produces patch embeddings; a projector (MLP or a resampler like Q-Former/Perceiver) maps them into the LLM's embedding space as "image tokens"; the LLM attends to them alongside text. High-resolution images are tiled into crops, which multiplies token count.</p>
+<hr />
+<h3 id="q4-how-was-clip-trained-and-why-is-it-everywhere">Q4. How was CLIP trained, and why is it everywhere?<a class="headerlink" href="#q4-how-was-clip-trained-and-why-is-it-everywhere" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> CLIP trains an image encoder and a text encoder jointly on ~400M image–caption pairs with a contrastive loss: in each batch, matching pairs should have high cosine similarity and mismatched pairs low. Result: a shared embedding space enabling zero-shot classification (compare an image with text prompts like "a photo of a dog"), text–image search, and vision encoders and text conditioning for VLMs and diffusion models.</p>
+<hr />
+<h3 id="q6-how-do-diffusion-models-generate-images">Q6. How do diffusion models generate images?<a class="headerlink" href="#q6-how-do-diffusion-models-generate-images" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Training: add Gaussian noise to images over many steps and train a network to predict the noise (or velocity) at each step, conditioned on text embeddings. Generation: start from pure noise and iteratively denoise into an image. Latent diffusion (Stable Diffusion) works in a compressed VAE latent space for efficiency; classifier-free guidance strengthens prompt adherence; newer models (SD3, Flux) use diffusion transformers and flow matching (rectified flow).</p>
+<hr />
+<h3 id="q7-how-do-modern-text-to-speech-systems-work">Q7. How do modern text-to-speech systems work?<a class="headerlink" href="#q7-how-do-modern-text-to-speech-systems-work" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Converting text to natural speech. Older pipelines: text → acoustic model (Tacotron, FastSpeech) → mel spectrogram → vocoder (WaveNet, HiFi-GAN). Modern: end-to-end models (VITS), and LLM-style models that generate neural audio codec tokens (VALL-E, many commercial TTS systems) with zero-shot voice cloning from short samples, plus streaming TTS for low-latency agents.</p>
+<hr />
+<h3 id="q8-how-does-whisper-transcribe-speech">Q8. How does Whisper transcribe speech?<a class="headerlink" href="#q8-how-does-whisper-transcribe-speech" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Whisper is an encoder–decoder transformer. Audio is resampled to 16 kHz, converted to 30-second log-mel spectrogram windows, encoded, and the decoder autoregressively generates text tokens, with special tokens for language, task (transcribe or translate) and timestamps. Trained on ~680k hours of weakly supervised multilingual data, which makes it robust to accents and noise.</p>
+<hr />
+<h3 id="q9-break-down-the-latency-budget-of-a-real-time-voice-agent">Q9. Break down the latency budget of a real-time voice agent.<a class="headerlink" href="#q9-break-down-the-latency-budget-of-a-real-time-voice-agent" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Target ~500–1000 ms from user stops speaking to first audio. Typical budget: end-of-turn detection 200–500 ms (VAD silence threshold or semantic turn detection; often the largest), streaming ASR finalization 100–300 ms, LLM time to first token 200–500 ms, TTS time to first audio 100–300 ms, network and audio buffering 50–200 ms. Biggest levers: smarter turn detection, faster LLM TTFT (smaller model, prompt caching, co-location), streaming everything, and starting TTS on the first sentence.</p>
+<hr />
+<h3 id="q10-how-does-a-voice-agent-know-the-user-has-finished-talking">Q10. How does a voice agent know the user has finished talking?<a class="headerlink" href="#q10-how-does-a-voice-agent-know-the-user-has-finished-talking" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Deciding when the user has finished their turn so the agent can respond, without cutting them off or waiting too long. Methods: VAD with a silence threshold (simple, but pauses cause interruptions), semantic end-of-turn models that look at the transcript ("I want to book a flight to…" is incomplete), prosody cues, and combinations with adaptive thresholds.</p>
+<hr />
+<h3 id="q11-why-does-sending-text-to-tts-sentence-by-sentence-reduce-latency">Q11. Why does sending text to TTS sentence by sentence reduce latency?<a class="headerlink" href="#q11-why-does-sending-text-to-tts-sentence-by-sentence-reduce-latency" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Instead of waiting for the full LLM response, the system splits the streaming text at sentence (or clause) boundaries and sends each chunk to TTS as soon as it completes. The user hears the first sentence while the rest is still being generated, cutting time-to-first-audio to roughly LLM TTFT plus first-sentence generation plus TTS startup.</p>
+<hr />
+<h3 id="q13-how-do-filler-phrases-hide-tool-latency">Q13. How do filler phrases hide tool latency?<a class="headerlink" href="#q13-how-do-filler-phrases-hide-tool-latency" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Short utterances spoken while a slow operation runs ("Let me check that for you…", "One moment while I look up your order"). They keep the conversation natural during tool calls, telling the user the agent is working instead of leaving dead air.</p>
+<hr />
+<h3 id="q14-how-should-a-voice-agent-handle-a-tool-call-that-takes-a-long-time">Q14. How should a voice agent handle a tool call that takes a long time?<a class="headerlink" href="#q14-how-should-a-voice-agent-handle-a-tool-call-that-takes-a-long-time" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Speak a filler or progress message immediately; run the tool asynchronously; set timeouts with fallback responses; give periodic updates if it runs long; keep listening so the user can interrupt or add info; for very long tasks, offer a callback or follow-up message; and optimize or prefetch likely tool calls.</p>
+<hr />
+<h3 id="q15-how-does-a-voice-agents-system-prompt-differ-from-a-text-chatbots">Q15. How does a voice agent's system prompt differ from a text chatbot's?<a class="headerlink" href="#q15-how-does-a-voice-agents-system-prompt-differ-from-a-text-chatbots" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Output is heard, not read: short sentences, no Markdown, bullets, tables, URLs or emojis; spell out numbers, dates and abbreviations as spoken; one question at a time; confirm critical details by reading them back; conversational tone; handle interruptions and unclear ASR gracefully ("Sorry, did you say fifteen or fifty?"); and keep responses brief to reduce latency and listener fatigue.</p>
+<hr />
+<h3 id="q16-how-does-tool-calling-work-inside-a-voice-conversation">Q16. How does tool calling work inside a voice conversation?<a class="headerlink" href="#q16-how-does-tool-calling-work-inside-a-voice-conversation" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Same as text: the LLM receives tool schemas and emits structured calls; the harness executes them and returns results. Voice-specific: play filler speech during execution, keep tool calls fast or async, confirm actions verbally before irreversible steps, and convert results into speakable responses. Realtime speech APIs support tool calls within the audio session.</p>
+<hr />
+<h3 id="q17-how-do-you-capture-dates-phone-numbers-and-addresses-accurately-by-voice">Q17. How do you capture dates, phone numbers and addresses accurately by voice?<a class="headerlink" href="#q17-how-do-you-capture-dates-phone-numbers-and-addresses-accurately-by-voice" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Ask for one item at a time; use ASR hints and constrained grammars for digits and formats; normalize with code (date parsers, phone validation, address verification APIs); read values back for confirmation ("That's 5-5-5, 0-1-2-3, correct?"); allow DTMF keypad entry for numbers on phone calls; and re-prompt on validation failure.</p>
+<hr />
+<h3 id="q19-how-do-you-get-tts-to-say-names-brands-and-acronyms-correctly">Q19. How do you get TTS to say names, brands and acronyms correctly?<a class="headerlink" href="#q19-how-do-you-get-tts-to-say-names-brands-and-acronyms-correctly" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Pronunciation dictionaries or lexicons (word → phonemes); SSML <code>&lt;phoneme&gt;</code> tags (IPA) or <code>&lt;sub alias="..."&gt;</code>; text normalization before TTS (spell acronyms with spaces, "S Q L" vs "sequel"); respelling hints; and testing a list of critical terms with the chosen voice.</p>
+<hr />
+<h3 id="q20-how-do-you-improve-speech-recognition-on-domain-vocabulary">Q20. How do you improve speech recognition on domain vocabulary?<a class="headerlink" href="#q20-how-do-you-improve-speech-recognition-on-domain-vocabulary" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Keyword boosting or phrase hints (custom vocabulary) supported by most ASR APIs; contextual biasing with the expected entity list for the conversation (e.g. the customer's medications); fine-tuning the ASR model on domain audio; post-processing with fuzzy matching against known entity lists; and LLM-based transcript correction using context.</p>
+<hr />
+<h3 id="q21-how-do-you-make-a-voice-agent-robust-to-accents-and-noise">Q21. How do you make a voice agent robust to accents and noise?<a class="headerlink" href="#q21-how-do-you-make-a-voice-agent-robust-to-accents-and-noise" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Choose ASR models trained on diverse accents and evaluate word error rate per accent; noise suppression and echo cancellation on the client; robust VAD; fine-tuning on representative audio; confirmation strategies for low-confidence transcripts; letting the LLM tolerate ASR errors; and fallback to DTMF or human handoff.</p>
+<hr />
+<h3 id="q22-how-do-you-handle-callers-who-switch-languages-mid-call">Q22. How do you handle callers who switch languages mid-call?<a class="headerlink" href="#q22-how-do-you-handle-callers-who-switch-languages-mid-call" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Use multilingual ASR with automatic language identification per utterance (or code-switching-capable models); pass the detected language to the LLM and instruct it to respond in the user's current language; use a multilingual TTS voice or switch voices; and test code-switched speech explicitly.</p>
+<hr />
+<h3 id="q23-how-can-a-voice-agent-detect-emotion-and-adjust-its-tone">Q23. How can a voice agent detect emotion and adjust its tone?<a class="headerlink" href="#q23-how-can-a-voice-agent-detect-emotion-and-adjust-its-tone" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Combine acoustic emotion recognition (pitch, energy, speaking rate) with text sentiment on the transcript; pass emotion signals to the LLM to adapt wording (apologize, slow down, simplify); use expressive TTS with style or emotion control (or SSML prosody); and escalate to humans on sustained frustration.</p>
+<hr />
+<h3 id="q24-how-should-a-voice-agent-cope-with-transcription-errors">Q24. How should a voice agent cope with transcription errors?<a class="headerlink" href="#q24-how-should-a-voice-agent-cope-with-transcription-errors" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Use ASR confidence scores: confirm or re-ask for low-confidence critical values; let the LLM infer intent from noisy transcripts with context; constrain expected answers where possible; give n-best hypotheses to the LLM; design graceful clarification prompts; and track word error rate and misunderstanding rate by intent.</p>
+<hr />
+<h3 id="q25-how-do-you-support-barge-in-where-the-user-interrupts-the-agent">Q25. How do you support barge-in, where the user interrupts the agent?<a class="headerlink" href="#q25-how-do-you-support-barge-in-where-the-user-interrupts-the-agent" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Keep listening while speaking (with echo cancellation so the agent doesn't hear itself); when VAD detects real user speech, stop TTS playback immediately, cancel or pause LLM generation and pending audio, record how much of the response was actually spoken (so context reflects what the user heard), and process the new utterance. Tune to ignore backchannels ("uh-huh") and noise.</p>
+<hr />
+<h3 id="q26-cascaded-asr-llm-tts-vs-native-speech-to-speech-what-are-the-trade-offs">Q26. Cascaded ASR → LLM → TTS vs native speech-to-speech: what are the trade-offs?<a class="headerlink" href="#q26-cascaded-asr-llm-tts-vs-native-speech-to-speech-what-are-the-trade-offs" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> <em>Cascaded</em>: modular (best-in-class components, any LLM), transparent transcripts for logging and guardrails, easier tool calling and control; but higher latency and loses paralinguistic information (tone, emotion). <em>Native speech-to-speech</em>: lower latency, natural prosody, understands and produces emotion and interruptions more naturally; but less control, harder to debug and guard, fewer model choices, and often costlier.</p>
+<hr />
+<h3 id="q27-half-duplex-vs-full-duplex-voice-agents-whats-the-difference">Q27. Half-duplex vs full-duplex voice agents: what's the difference?<a class="headerlink" href="#q27-half-duplex-vs-full-duplex-voice-agents-whats-the-difference" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Half-duplex: one party speaks at a time, like a walkie-talkie; the agent doesn't listen while talking (or handles interruptions crudely). Full-duplex: the agent listens and speaks simultaneously, enabling natural interruptions, backchannels and overlapping speech, like human conversation. Full-duplex is harder (echo cancellation, deciding when to yield).</p>
+<hr />
+<h3 id="q28-webrtc-or-websocket-for-a-voice-agent-and-why">Q28. WebRTC or WebSocket for a voice agent, and why?<a class="headerlink" href="#q28-webrtc-or-websocket-for-a-voice-agent-and-why" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> WebRTC for real-time audio from browsers and mobile: UDP-based with jitter buffers, packet-loss concealment, built-in echo cancellation, noise suppression, and NAT traversal, giving lower latency on poor networks. WebSocket (TCP) is simpler for server-to-server streaming or prototypes, but head-of-line blocking adds latency under packet loss. Common setup: WebRTC from client to media server, WebSockets between backend services.</p>
+<hr />
+<h3 id="q29-what-do-sip-and-rtp-each-do">Q29. What do SIP and RTP each do?<a class="headerlink" href="#q29-what-do-sip-and-rtp-each-do" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> SIP (Session Initiation Protocol) is signaling: it sets up, modifies and ends calls (who's calling whom, codecs). RTP (Real-time Transport Protocol) carries the actual audio/video media packets once the session exists. Voice agents on phone networks connect via SIP trunks and receive audio over RTP.</p>
+<hr />
+<h3 id="q30-why-is-speech-recognition-worse-on-phone-calls-and-how-do-you-compensate">Q30. Why is speech recognition worse on phone calls, and how do you compensate?<a class="headerlink" href="#q30-why-is-speech-recognition-worse-on-phone-calls-and-how-do-you-compensate" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Telephony audio is narrowband (8 kHz sampling, ~300–3400 Hz), compressed with lossy codecs (G.711, G.729), with packet loss, background noise and varied handsets. Improve with ASR models trained on telephony audio (8 kHz models), fine-tuning on call recordings, noise suppression, keyword boosting, and confirmation strategies for critical values.</p>
+<hr />
+<h3 id="q31-how-does-an-outbound-calling-system-tell-voicemail-from-a-live-person">Q31. How does an outbound calling system tell voicemail from a live person?<a class="headerlink" href="#q31-how-does-an-outbound-calling-system-tell-voicemail-from-a-live-person" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Answering machine detection (AMD): analyze the first seconds of audio, e.g. a short "Hello?" followed by silence suggests a human; a long continuous greeting suggests voicemail; detect the beep tone. Modern approaches use ML classifiers on audio and transcript ("leave a message after the tone"). Then branch: leave a voicemail message after the beep, or start the conversation.</p>
+<hr />
+<h3 id="q32-which-metrics-would-you-track-for-a-voice-agent">Q32. Which metrics would you track for a voice agent?<a class="headerlink" href="#q32-which-metrics-would-you-track-for-a-voice-agent" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Latency (time to first audio, end-to-end response time), ASR word error rate (by accent and noise level), turn-taking quality (interruption rate, false barge-ins), task success and containment rate, transfer-to-human rate, call duration, CSAT, TTS naturalness (MOS ratings), and compliance (required disclosures). Use simulated callers (TTS-driven test agents) for regression testing.</p>
+<hr />
+<h3 id="q33-how-does-multimodal-rag-differ-from-text-rag">Q33. How does multimodal RAG differ from text RAG?<a class="headerlink" href="#q33-how-does-multimodal-rag-differ-from-text-rag" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Retrieval over images, tables, charts, audio or video, not just text. Differences: indexing uses multimodal embeddings, captions, OCR or page-image embeddings (ColPali); retrieved items may be images that need a VLM to interpret at generation time; chunking means regions, pages or video segments; and evaluation must check visual understanding.</p>
+<hr />
+<h3 id="q34-how-would-you-build-a-system-that-understands-both-images-and-text">Q34. How would you build a system that understands both images and text?<a class="headerlink" href="#q34-how-would-you-build-a-system-that-understands-both-images-and-text" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Choose an approach: a VLM that takes both directly (simplest), or a pipeline that converts images to text first (OCR, captioning) then uses an LLM. Handle image preprocessing (resizing, tiling), token cost, storage by reference, multimodal embeddings for search, and evaluation on mixed inputs.</p>
+<hr />
+<h3 id="q35-how-do-shared-embedding-spaces-enable-cross-modal-search">Q35. How do shared embedding spaces enable cross-modal search?<a class="headerlink" href="#q35-how-do-shared-embedding-spaces-enable-cross-modal-search" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Embeddings from encoders trained to map different modalities into one shared space (CLIP-style contrastive training). Cross-modal search embeds a query in one modality (text) and finds nearest neighbors among items in another (images, video frames, audio) because semantically matching items are close.</p>
+<hr />
+<h3 id="q36-how-do-you-evaluate-multimodal-systems">Q36. How do you evaluate multimodal systems?<a class="headerlink" href="#q36-how-do-you-evaluate-multimodal-systems" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Task benchmarks (VQA, document QA such as DocVQA, chart QA, MMMU, captioning metrics), cross-modal retrieval recall@k, hallucination checks for visual grounding (objects described that aren't present, e.g. POPE), human evaluation of descriptions, robustness to image quality, safety tests including cross-modal attacks, and latency and cost per input.</p>
+<hr />
+<h3 id="q37-what-makes-real-time-multimodal-processing-hard">Q37. What makes real-time multimodal processing hard?<a class="headerlink" href="#q37-what-makes-real-time-multimodal-processing-hard" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> High data rates (video frames, audio streams), latency budgets, large token counts per image or frame, synchronizing modalities, GPU cost, network bandwidth, deciding which frames to process (sampling, change detection), and handling interruptions and streaming outputs.</p>
+<hr />
+<h3 id="q38-how-do-ai-systems-understand-video">Q38. How do AI systems understand video?<a class="headerlink" href="#q38-how-do-ai-systems-understand-video" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Sample frames (fixed rate, scene-change detection, or keyframes); encode frames with vision encoders (with token compression across time); add the audio transcript; feed to a video-capable model or index segments for retrieval; and use temporal grounding (timestamps) in answers. For long videos, hierarchical summarization or retrieval over segments.</p>
+<hr />
+<h3 id="q40-how-do-models-understand-documents-where-layout-carries-meaning">Q40. How do models understand documents where layout carries meaning?<a class="headerlink" href="#q40-how-do-models-understand-documents-where-layout-carries-meaning" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Extracting structure and meaning from documents (forms, invoices, PDFs, tables) where layout carries meaning. Approaches: OCR + layout-aware models that combine text, position and visual features (LayoutLM family); OCR-free models reading page images directly (Donut, Nougat); and modern VLMs that read rendered pages, plus specialized table-structure models.</p>
+<hr />
+<h3 id="q41-how-do-you-fine-tune-a-vision-language-model">Q41. How do you fine-tune a vision-language model?<a class="headerlink" href="#q41-how-do-you-fine-tune-a-vision-language-model" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Collect image–instruction–answer data for your task; usually freeze the vision encoder and fine-tune the projector and LLM with LoRA (or unfreeze the encoder for domain-shifted images such as medical or satellite); match the model's image preprocessing and chat template; mask loss to answers; evaluate on held-out task data and check for regression on general abilities.</p>
+<hr />
+<h3 id="q42-what-drives-latency-and-cost-in-multimodal-production-systems">Q42. What drives latency and cost in multimodal production systems?<a class="headerlink" href="#q42-what-drives-latency-and-cost-in-multimodal-production-systems" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Images and video consume many tokens (hundreds to thousands per image, more for high resolution); video multiplies by frames; audio adds ASR and TTS cost. Reduce by resizing and cropping to what matters, choosing lower-detail modes, sampling fewer frames, caching embeddings and captions, pre-processing with cheaper specialized models (OCR, detectors), and routing simple text-only requests away from VLMs.</p>
+<hr />
+<h3 id="q43-how-do-you-moderate-content-that-mixes-images-audio-and-text">Q43. How do you moderate content that mixes images, audio and text?<a class="headerlink" href="#q43-how-do-you-moderate-content-that-mixes-images-audio-and-text" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Run classifiers per modality (image nudity and violence models, audio transcription + text moderation, OCR on images for embedded text), plus multimodal classifiers or VLM judges for combinations (harmless image + text that together are harmful, memes), hash matching for known illegal content, and human review for edge cases.</p>
+<hr />
+<h3 id="q44-how-do-current-text-to-video-models-work">Q44. How do current text-to-video models work?<a class="headerlink" href="#q44-how-do-current-text-to-video-models-work" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Generating video clips from text (and optionally images). SOTA systems (Sora, Veo, Kling, Runway, open models such as HunyuanVideo and Wan) use diffusion transformers over spatio-temporal latent patches from a video VAE, trained with diffusion or flow matching on large captioned video datasets, often with re-captioning for better text alignment. Challenges: temporal consistency, physics, long durations, compute cost, and misuse.</p>
+<hr />
+<h3 id="q45-early-fusion-vs-late-fusion-whats-the-difference">Q45. Early fusion vs late fusion: what's the difference?<a class="headerlink" href="#q45-early-fusion-vs-late-fusion-whats-the-difference" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> <em>Early fusion</em>: combine modalities at the input or low-level feature stage (concatenate tokens into one transformer); enables rich cross-modal interactions but costs more compute and needs aligned training data. <em>Late fusion</em>: process each modality separately and combine at the decision level (average scores, concatenate final embeddings); simpler and modular but misses fine-grained interactions. Intermediate fusion (cross-attention between modality streams) sits between.</p>
+<hr />
+<hr />
+<h2 id="l3-scenarios-system-design">L3 — Scenarios &amp; System Design<a class="headerlink" href="#l3-scenarios-system-design" title="Permanent link">&para;</a></h2>
+<h3 id="q46-scenario-the-vision-language-model-describes-things-that-arent-in-the-image-how-do-you-fix-it">Q46. Scenario: the vision-language model describes things that aren't in the image. How do you fix it?<a class="headerlink" href="#q46-scenario-the-vision-language-model-describes-things-that-arent-in-the-image-how-do-you-fix-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Measure object hallucination rates on a labeled set. Then: higher-resolution input or tiling for small details; prompts that ask it to describe only what's visible and say "unclear"; grounding with detectors or OCR outputs in the prompt; a stronger model; fine-tuning on accurate, grounded captions (and negatives); and verification passes for critical claims.</p>
+<hr />
+<h3 id="q47-scenario-a-vlm-handles-single-images-well-but-fails-on-long-multi-page-documents-what-do-you-change">Q47. Scenario: a VLM handles single images well but fails on long multi-page documents. What do you change?<a class="headerlink" href="#q47-scenario-a-vlm-handles-single-images-well-but-fails-on-long-multi-page-documents-what-do-you-change" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Retrieve the relevant pages first (page-level retrieval with ColPali or OCR text search) instead of sending everything; process pages individually and aggregate (map-reduce); include page numbers and structure; use models with longer multimodal context; convert pages to text with layout-aware parsing for text-heavy content; and evaluate on multi-page QA.</p>
+<hr />
+<h3 id="q48-scenario-a-multimodal-model-answers-from-the-text-and-ignores-the-image-how-do-you-fix-it">Q48. Scenario: a multimodal model answers from the text and ignores the image. How do you fix it?<a class="headerlink" href="#q48-scenario-a-multimodal-model-answers-from-the-text-and-ignores-the-image-how-do-you-fix-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Check the image is actually passed correctly (preprocessing, format, token placement). Then: prompt to ground answers in the image; avoid text that suggests an answer; fine-tune with data where the answer requires the image (and counterfactual pairs where text priors mislead); evaluate with tests where text-only answers fail; or use a model with stronger visual grounding.</p>
+<hr />
+<h3 id="q49-scenario-the-image-model-ignores-precise-layout-or-control-instructions-how-do-you-get-more-control">Q49. Scenario: the image model ignores precise layout or control instructions. How do you get more control?<a class="headerlink" href="#q49-scenario-the-image-model-ignores-precise-layout-or-control-instructions-how-do-you-get-more-control" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Use stronger text encoders (T5-based or LLM-based) and models known for prompt adherence; add structural control (ControlNet with edges, depth or pose; IP-Adapter for reference images; regional prompting; layout-to-image); tune classifier-free guidance scale; use prompt rewriting; inpainting for local edits; and fine-tune with LoRA/DreamBooth for specific subjects or styles.</p>
+<hr />
+<h3 id="q50-scenario-generated-images-are-sharp-but-all-look-alike-how-do-you-restore-diversity">Q50. Scenario: generated images are sharp but all look alike. How do you restore diversity?<a class="headerlink" href="#q50-scenario-generated-images-are-sharp-but-all-look-alike-how-do-you-restore-diversity" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Lower the classifier-free guidance scale (high guidance increases fidelity but reduces diversity); vary seeds and prompts (prompt augmentation); use different samplers or add stochasticity; check for overfitting or mode collapse from fine-tuning on small datasets (more varied data, regularization images); and measure diversity metrics (e.g. pairwise distances) alongside quality metrics (FID, human ratings).</p>
+<hr />
+<h3 id="q51-scenario-image-generation-is-too-slow-how-do-you-speed-up-sampling">Q51. Scenario: image generation is too slow. How do you speed up sampling?<a class="headerlink" href="#q51-scenario-image-generation-is-too-slow-how-do-you-speed-up-sampling" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Faster samplers (DPM-Solver++, fewer steps); distilled few-step models (LCM, SDXL Turbo, consistency models, rectified-flow distillation); lower resolution then upscale; FP16/FP8 and compiled kernels (TensorRT, torch.compile); caching of intermediate features across steps (DeepCache-style); batching requests; and smaller model variants.</p>
+<hr />
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../agents-tool-use-qa/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Agents &amp; Tool Use Q&amp;A">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Agents & Tool Use Q&A
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../evaluation-qa/" class="md-footer__link md-footer__link--next" aria-label="Next: Measuring Quality &amp; Evaluation Q&amp;A">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Measuring Quality & Evaluation Q&A
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>

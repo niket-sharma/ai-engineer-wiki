@@ -1,0 +1,7899 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="AI / LLM Engineering Interview Revision Guide, interlinked concept wiki, and adaptive mock-interview agent">
+      
+      
+      
+        <link rel="canonical" href="https://niket-sharma.github.io/ai-engineer-wiki/qa/production-llmops-qa/">
+      
+      
+        <link rel="prev" href="../mlops-qa/">
+      
+      
+        <link rel="next" href="../system-design-qa/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Running LLMs in Production (LLMOps) Q&A - AI Engineer Wiki</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#running-llms-in-production-llmops-qa" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="AI Engineer Wiki" class="md-header__button md-logo" aria-label="AI Engineer Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            AI Engineer Wiki
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Running LLMs in Production (LLMOps) Q&A
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+          <a href="javascript:void(0)" class="md-search__icon md-icon" title="Share" aria-label="Share" data-clipboard data-clipboard-text="" data-md-component="search-share" tabindex="-1">
+            
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9a3 3 0 0 0-3 3 3 3 0 0 0 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.15c-.05.21-.08.43-.08.66 0 1.61 1.31 2.91 2.92 2.91s2.92-1.3 2.92-2.91A2.92 2.92 0 0 0 18 16.08"/></svg>
+          </a>
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/niket-sharma/ai-engineer-wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    niket-sharma/ai-engineer-wiki
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../guide/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Revision Guide
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../.." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Wiki Index
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../concepts/attention-mechanism/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Concepts
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../system-design/embedding-service-design/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  System Design
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../rapid-fire-qa/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Q&A Bank
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../cheatsheets/acronyms/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Cheatsheets
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="AI Engineer Wiki" class="md-nav__button md-logo" aria-label="AI Engineer Wiki" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    AI Engineer Wiki
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/niket-sharma/ai-engineer-wiki" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    niket-sharma/ai-engineer-wiki
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Revision Guide
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1" id="__nav_1_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Revision Guide
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations & Training
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations & Training
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-01-ml-foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1. ML Foundations
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-02-transformers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2. Transformers
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-03-tokenization-embeddings/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3. Tokenization & Embeddings
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-04-pretraining/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4. Pretraining at Scale
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-05-post-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5. Post-training (RLHF/DPO/GRPO)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-06-peft/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6. PEFT (LoRA/QLoRA)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, RAG & Agents
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inference, RAG & Agents
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-07-inference-serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7. Inference & Serving
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-08-prompt-context-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8. Prompt & Context Engineering
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-09-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9. RAG
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-10-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10. Agents & Tool Use
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Production & Frontier
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Production & Frontier
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-11-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    11. Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-12-safety-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    12. Safety & Security
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-13-llmops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    13. LLMOps
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-14-reasoning-multimodal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    14. Reasoning & Multimodality
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Interview Rounds & Cram
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Interview Rounds & Cram
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-15-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    15. System Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-16-coding-drills/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    16. Coding Drills
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-17-cheat-sheet/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    17. Formula Cheat Sheet
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-18-rapid-fire-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    18. Rapid-Fire Q&A (80)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/guide-19-behavioral-study-plan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    19. Behavioral & Study Plan
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_6" >
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../../guide/practice/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Practice Bank (595 Qs)
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_1_6" id="__nav_1_6_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Practice Bank (595 Qs)
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-01-core-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.1 Core LLM
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-02-prompting-context/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.2 Prompting & Context
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-03-fine-tuning-alignment/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.3 Fine-Tuning & Alignment
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-04-inference-serving/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.4 Serving & Scale
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-05-rag-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.5 Retrieval & RAG
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-06-embeddings-vector-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.6 Embeddings & Vector Search
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-07-agents-tool-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.7 Agents & Tool Use
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-08-multimodal-voice/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.8 Multimodal & Voice
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-09-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.9 Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-10-safety-governance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.10 Safety & Governance
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-11-production-llmops/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.11 Production LLMOps
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-12-design-rounds/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.12 Design Rounds
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-13-coding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.13 Hands-On Coding
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../guide/practice/practice-14-judgment-behavioral/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    20.14 Judgment & Behavioral
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wiki Index
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Concepts
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Concepts
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_1" id="__nav_3_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers & Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Transformers & Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/attention-mechanism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Attention Mechanism
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/flash-attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Flash Attention
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/positional-encoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Positional Encoding
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/transformer-architecture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformer Architecture
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Training & Alignment
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Training & Alignment
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/distributed-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Distributed Training
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/dpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    DPO
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/gradient-checkpointing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient Checkpointing
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/grpo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    GRPO
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/learning-rate-schedules/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Learning Rate Schedules
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/lora-qlora/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LoRA & QLoRA
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/mixed-precision-training/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Mixed Precision Training
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/optimizers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Optimizers
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ppo/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PPO
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/pytorch-internals/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PyTorch Internals
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rlhf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RLHF
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference & Serving
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Inference & Serving
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/continuous-batching/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Continuous Batching
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/kv-cache/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    KV Cache
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/cost-optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Cost Optimization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/model-routing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Routing
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/paged-attention/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Paged Attention
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/quantization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quantization
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/speculative-decoding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Speculative Decoding
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tensor-parallelism/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tensor Parallelism
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG & Retrieval
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RAG & Retrieval
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agentic-rag/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agentic RAG
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/bm25-and-sparse-retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    BM25 and Sparse Retrieval
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/chunking-strategies/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chunking Strategies
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/embedding-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/embedding-models/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding Models
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/hybrid-search/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hybrid Search
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/query-rewriting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Query Rewriting
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rag-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/rag-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG Systems
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/reranking/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reranking
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/vector-databases/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vector Databases
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents & Prompting
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Agents & Prompting
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agent-architectures/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Architectures
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agent-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/agent-memory/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agent Memory
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/chain-of-thought/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chain-of-Thought Prompting
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/function-calling/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Function Calling
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/langgraph-agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LangGraph & Agents
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/mcp-protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MCP Protocol
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/multi-agent-systems/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Multi-Agent Systems
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/prompt-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Engineering
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/structured-output/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Structured Output Generation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/tool-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tool Use
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation, Safety & Ops
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Evaluation, Safety & Ops
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/ab-testing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    A/B Testing & Experimentation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/llm-evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/observability-llm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Observability
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/interpretability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Interpretability
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/model-monitoring/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Model Monitoring & Drift Detection
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/offline-vs-online-eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Offline vs Online Evaluation
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/prompt-injection/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompt Injection
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/safety-and-guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safety and Guardrails
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Classic ML & Algorithms
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Classic ML & Algorithms
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/bayesian-methods/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Bayesian Methods
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/causal-inference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Causal Inference
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/dynamic-programming/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Programming
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/feature-engineering/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Engineering
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/gradient-boosting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Gradient Boosting
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/graph-algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Graph Algorithms
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/heap-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Heap & Priority Queue Patterns
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/imbalanced-classification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Imbalanced Classification
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/calibration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Probability Calibration
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/time-series/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Time Series Analysis
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../concepts/two-pointers-sliding-window/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Two Pointers & Sliding Window
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    System Design
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/embedding-service-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embedding Service Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/feature-store/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feature Store Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/llm-serving-infra/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM Serving Infrastructure
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/ml-feature-pipeline-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML Feature Pipeline Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/ml-platform/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ML Platform Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/rag-pipeline-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG Pipeline Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/recommendation-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Recommendation System Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../system-design/search-system-design/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Search System Design
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--stub"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Q&A Bank
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Q&A Bank
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rapid-fire-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rapid-Fire Q&A (80 Questions)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llm-core-concepts-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core LLM Concepts Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../transformers-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Transformers Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../prompting-context-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Prompting & Context Engineering Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fine-tuning-alignment-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fine-Tuning & Alignment Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RL & Alignment Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../inference-serving-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference, Serving & Scale Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RAG & Retrieval Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag-retrieval-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrieval & RAG Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../embeddings-vector-search-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Embeddings & Vector Search Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents & Orchestration Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents-tool-use-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Agents & Tool Use Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../multimodal-voice-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision, Speech & Multimodal Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../evaluation-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Measuring Quality & Evaluation Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../safety-governance-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Safety, Privacy & Governance Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../mlops-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    MLOps Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running LLMs in Production (LLMOps) Q&A
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Running LLMs in Production (LLMOps) Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#l1-foundations-recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L1 — Foundations &amp; Recall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L1 — Foundations &amp; Recall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q2-what-are-the-prefill-and-decode-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. What are the prefill and decode phases?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-what-is-prefilldecode-disaggregation-and-when-is-it-worth-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. What is prefill/decode disaggregation, and when is it worth it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-what-does-it-take-to-serve-llms-in-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. What does it take to serve LLMs in production?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-what-is-quantization-and-why-use-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. What is quantization, and why use it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-what-does-llm-observability-give-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. What does LLM observability give you?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-what-are-guardrails-and-how-are-they-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. What are guardrails, and how are they built?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-what-are-the-main-levers-for-cutting-inference-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. What are the main levers for cutting inference cost?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26-what-is-an-llm-gateway-and-why-put-one-in-front-of-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26. What is an LLM gateway, and why put one in front of providers?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q31-what-does-tensorrt-llm-optimize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q31. What does TensorRT-LLM optimize?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q33-what-does-ollama-add-on-top-of-llamacpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q33. What does Ollama add on top of llama.cpp?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q40-what-is-semantic-routing-and-how-do-you-build-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q40. What is semantic routing, and how do you build it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-applied-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 — Applied &amp; Mechanism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L2 — Applied &amp; Mechanism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-how-does-prompt-caching-save-cost-and-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. How does prompt caching save cost and latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-why-is-prefill-limited-by-compute-but-decode-by-memory-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Why is prefill limited by compute but decode by memory bandwidth?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-how-does-chunked-prefill-protect-tail-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. How does chunked prefill protect tail latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-walk-through-the-lifecycle-of-an-ai-product-from-idea-to-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Walk through the lifecycle of an AI product from idea to production.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-how-does-llmops-differ-from-classic-mlops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. How does LLMOps differ from classic MLOps?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-post-training-quantization-vs-quantization-aware-training-what-breaks-at-24-bits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Post-training quantization vs quantization-aware training: what breaks at 2–4 bits?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-what-would-you-monitor-for-an-llm-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. What would you monitor for an LLM application?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-how-do-you-filter-unsafe-ai-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. How do you filter unsafe AI outputs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-how-do-you-estimate-what-an-ai-feature-will-cost-to-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. How do you estimate what an AI feature will cost to run?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-how-do-you-ab-test-an-llm-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. How do you A/B test an LLM feature?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-how-does-cicd-change-for-ai-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. How does CI/CD change for AI applications?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19-how-do-you-version-and-ship-prompts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. How do you version and ship prompts?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20-how-do-you-version-models-and-roll-back-safely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20. How do you version models and roll back safely?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q21-how-do-you-rate-limit-an-llm-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21. How do you rate-limit an LLM API?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22-how-do-you-swap-or-upgrade-models-without-downtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22. How do you swap or upgrade models without downtime?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23-how-do-feature-flags-help-ai-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23. How do feature flags help AI deployments?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q24-what-should-you-log-and-trace-in-an-llm-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24. What should you log and trace in an LLM app?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q25-how-do-you-handle-personal-data-flowing-through-llms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25. How do you handle personal data flowing through LLMs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27-how-does-token-streaming-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27. How does token streaming work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28-how-do-you-implement-streaming-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. How do you implement streaming end to end?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q29-what-makes-vllm-fast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29. What makes vLLM fast?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q30-what-makes-sglang-different" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q30. What makes SGLang different?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q32-how-does-llamacpp-run-big-models-on-ordinary-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q32. How does llama.cpp run big models on ordinary hardware?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q34-how-do-you-choose-between-vllm-sglang-and-tensorrt-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q34. How do you choose between vLLM, SGLang and TensorRT-LLM?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q35-which-slas-and-metrics-matter-for-production-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q35. Which SLAs and metrics matter for production AI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q36-cloud-vs-on-device-inference-what-are-the-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q36. Cloud vs on-device inference: what are the trade-offs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q37-how-do-you-fall-back-when-the-main-model-is-down-or-rate-limited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q37. How do you fall back when the main model is down or rate-limited?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q38-how-do-you-get-structured-output-reliably-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q38. How do you get structured output reliably at scale?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q39-how-do-you-handle-long-contexts-efficiently-in-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q39. How do you handle long contexts efficiently in production?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q41-how-do-you-keep-api-keys-and-secrets-safe-in-llm-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q41. How do you keep API keys and secrets safe in LLM apps?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-scenarios-system-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L3 — Scenarios &amp; System Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L3 — Scenarios &amp; System Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q42-scenario-latency-spikes-every-day-at-peak-how-do-you-stabilize-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q42. Scenario: latency spikes every day at peak. How do you stabilize it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q43-scenario-p99-latency-doubled-after-a-deploy-but-the-model-didnt-change-how-do-you-find-the-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q43. Scenario: p99 latency doubled after a deploy, but the model didn't change. How do you find the cause?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q44-scenario-the-llm-bill-is-too-high-how-do-you-cut-it-without-hurting-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q44. Scenario: the LLM bill is too high. How do you cut it without hurting quality?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q45-scenario-you-hit-provider-rate-limits-at-peak-what-do-you-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q45. Scenario: you hit provider rate limits at peak. What do you do?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q46-scenario-you-need-to-move-off-a-single-llm-provider-with-zero-downtime-how" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q46. Scenario: you need to move off a single LLM provider with zero downtime. How?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q47-scenario-the-system-handles-100-requestss-but-fails-at-5000-how-do-you-scale-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q47. Scenario: the system handles 100 requests/s but fails at 5,000. How do you scale it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q48-scenario-a-traffic-spike-takes-the-service-down-how-do-you-survive-peaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q48. Scenario: a traffic spike takes the service down. How do you survive peaks?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q49-scenario-one-providers-outage-took-down-everything-how-do-you-remove-single-points-of-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q49. Scenario: one provider's outage took down everything. How do you remove single points of failure?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q50-scenario-a-chain-of-llm-calls-fails-whenever-one-step-breaks-how-do-you-make-it-resilient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q50. Scenario: a chain of LLM calls fails whenever one step breaks. How do you make it resilient?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q51-scenario-nobody-can-tell-which-pipeline-step-is-failing-how-do-you-add-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q51. Scenario: nobody can tell which pipeline step is failing. How do you add visibility?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q52-scenario-accuracy-fell-sharply-after-quantization-how-do-you-win-it-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q52. Scenario: accuracy fell sharply after quantization. How do you win it back?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q53-scenario-one-broken-ai-component-can-take-down-the-whole-platform-how-do-you-contain-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q53. Scenario: one broken AI component can take down the whole platform. How do you contain failures?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../system-design-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Design Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../design-rounds-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LLM System Design Rounds Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../coding-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hands-On AI Engineering Coding Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../behavioral-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Behavioral Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../judgment-behavioral-qa/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Judgment & Behavioral Q&A
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Cheatsheets
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Cheatsheets
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/acronyms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Acronyms Cheatsheet
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/complexity-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Algorithm Complexity Guide
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../cheatsheets/math-and-notation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Math & Notation Cheatsheet
+  
+
+    
+  </span>
+  
+  
+    
+  
+  
+    <span class="md-status md-status--current"></span>
+  
+
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#l1-foundations-recall" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L1 — Foundations &amp; Recall
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L1 — Foundations &amp; Recall">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q2-what-are-the-prefill-and-decode-phases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q2. What are the prefill and decode phases?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q5-what-is-prefilldecode-disaggregation-and-when-is-it-worth-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q5. What is prefill/decode disaggregation, and when is it worth it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q8-what-does-it-take-to-serve-llms-in-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q8. What does it take to serve LLMs in production?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q9-what-is-quantization-and-why-use-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q9. What is quantization, and why use it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q12-what-does-llm-observability-give-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q12. What does LLM observability give you?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q13-what-are-guardrails-and-how-are-they-built" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q13. What are guardrails, and how are they built?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q16-what-are-the-main-levers-for-cutting-inference-cost" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q16. What are the main levers for cutting inference cost?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q26-what-is-an-llm-gateway-and-why-put-one-in-front-of-providers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q26. What is an LLM gateway, and why put one in front of providers?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q31-what-does-tensorrt-llm-optimize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q31. What does TensorRT-LLM optimize?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q33-what-does-ollama-add-on-top-of-llamacpp" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q33. What does Ollama add on top of llama.cpp?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q40-what-is-semantic-routing-and-how-do-you-build-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q40. What is semantic routing, and how do you build it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l2-applied-mechanism" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L2 — Applied &amp; Mechanism
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L2 — Applied &amp; Mechanism">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q1-how-does-prompt-caching-save-cost-and-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q1. How does prompt caching save cost and latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q3-why-is-prefill-limited-by-compute-but-decode-by-memory-bandwidth" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q3. Why is prefill limited by compute but decode by memory bandwidth?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q4-how-does-chunked-prefill-protect-tail-latency" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q4. How does chunked prefill protect tail latency?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q6-walk-through-the-lifecycle-of-an-ai-product-from-idea-to-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q6. Walk through the lifecycle of an AI product from idea to production.
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q7-how-does-llmops-differ-from-classic-mlops" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q7. How does LLMOps differ from classic MLOps?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q10-post-training-quantization-vs-quantization-aware-training-what-breaks-at-24-bits" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q10. Post-training quantization vs quantization-aware training: what breaks at 2–4 bits?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q11-what-would-you-monitor-for-an-llm-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q11. What would you monitor for an LLM application?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q14-how-do-you-filter-unsafe-ai-outputs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q14. How do you filter unsafe AI outputs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q15-how-do-you-estimate-what-an-ai-feature-will-cost-to-run" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q15. How do you estimate what an AI feature will cost to run?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q17-how-do-you-ab-test-an-llm-feature" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q17. How do you A/B test an LLM feature?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q18-how-does-cicd-change-for-ai-applications" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q18. How does CI/CD change for AI applications?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q19-how-do-you-version-and-ship-prompts" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q19. How do you version and ship prompts?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q20-how-do-you-version-models-and-roll-back-safely" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q20. How do you version models and roll back safely?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q21-how-do-you-rate-limit-an-llm-api" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q21. How do you rate-limit an LLM API?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q22-how-do-you-swap-or-upgrade-models-without-downtime" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q22. How do you swap or upgrade models without downtime?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q23-how-do-feature-flags-help-ai-deployments" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q23. How do feature flags help AI deployments?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q24-what-should-you-log-and-trace-in-an-llm-app" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q24. What should you log and trace in an LLM app?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q25-how-do-you-handle-personal-data-flowing-through-llms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q25. How do you handle personal data flowing through LLMs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q27-how-does-token-streaming-work" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q27. How does token streaming work?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q28-how-do-you-implement-streaming-end-to-end" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q28. How do you implement streaming end to end?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q29-what-makes-vllm-fast" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q29. What makes vLLM fast?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q30-what-makes-sglang-different" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q30. What makes SGLang different?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q32-how-does-llamacpp-run-big-models-on-ordinary-hardware" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q32. How does llama.cpp run big models on ordinary hardware?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q34-how-do-you-choose-between-vllm-sglang-and-tensorrt-llm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q34. How do you choose between vLLM, SGLang and TensorRT-LLM?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q35-which-slas-and-metrics-matter-for-production-ai" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q35. Which SLAs and metrics matter for production AI?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q36-cloud-vs-on-device-inference-what-are-the-trade-offs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q36. Cloud vs on-device inference: what are the trade-offs?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q37-how-do-you-fall-back-when-the-main-model-is-down-or-rate-limited" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q37. How do you fall back when the main model is down or rate-limited?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q38-how-do-you-get-structured-output-reliably-at-scale" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q38. How do you get structured output reliably at scale?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q39-how-do-you-handle-long-contexts-efficiently-in-production" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q39. How do you handle long contexts efficiently in production?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q41-how-do-you-keep-api-keys-and-secrets-safe-in-llm-apps" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q41. How do you keep API keys and secrets safe in LLM apps?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#l3-scenarios-system-design" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        L3 — Scenarios &amp; System Design
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="L3 — Scenarios &amp; System Design">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#q42-scenario-latency-spikes-every-day-at-peak-how-do-you-stabilize-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q42. Scenario: latency spikes every day at peak. How do you stabilize it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q43-scenario-p99-latency-doubled-after-a-deploy-but-the-model-didnt-change-how-do-you-find-the-cause" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q43. Scenario: p99 latency doubled after a deploy, but the model didn't change. How do you find the cause?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q44-scenario-the-llm-bill-is-too-high-how-do-you-cut-it-without-hurting-quality" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q44. Scenario: the LLM bill is too high. How do you cut it without hurting quality?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q45-scenario-you-hit-provider-rate-limits-at-peak-what-do-you-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q45. Scenario: you hit provider rate limits at peak. What do you do?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q46-scenario-you-need-to-move-off-a-single-llm-provider-with-zero-downtime-how" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q46. Scenario: you need to move off a single LLM provider with zero downtime. How?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q47-scenario-the-system-handles-100-requestss-but-fails-at-5000-how-do-you-scale-it" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q47. Scenario: the system handles 100 requests/s but fails at 5,000. How do you scale it?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q48-scenario-a-traffic-spike-takes-the-service-down-how-do-you-survive-peaks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q48. Scenario: a traffic spike takes the service down. How do you survive peaks?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q49-scenario-one-providers-outage-took-down-everything-how-do-you-remove-single-points-of-failure" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q49. Scenario: one provider's outage took down everything. How do you remove single points of failure?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q50-scenario-a-chain-of-llm-calls-fails-whenever-one-step-breaks-how-do-you-make-it-resilient" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q50. Scenario: a chain of LLM calls fails whenever one step breaks. How do you make it resilient?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q51-scenario-nobody-can-tell-which-pipeline-step-is-failing-how-do-you-add-visibility" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q51. Scenario: nobody can tell which pipeline step is failing. How do you add visibility?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q52-scenario-accuracy-fell-sharply-after-quantization-how-do-you-win-it-back" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q52. Scenario: accuracy fell sharply after quantization. How do you win it back?
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#q53-scenario-one-broken-ai-component-can-take-down-the-whole-platform-how-do-you-contain-failures" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Q53. Scenario: one broken AI component can take down the whole platform. How do you contain failures?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+  <nav class="md-tags" >
+    
+      
+      
+      
+      
+        <span class="md-tag">cost-optimization</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">llmops</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">observability</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">production</span>
+      
+    
+      
+      
+      
+      
+        <span class="md-tag">qa</span>
+      
+    
+  </nav>
+
+
+  
+    <a href="https://github.com/niket-sharma/ai-engineer-wiki/edit/main/wiki/qa/production-llmops-qa.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"/></svg>
+    </a>
+  
+  
+
+
+<h1 id="running-llms-in-production-llmops-qa">Running LLMs in Production (LLMOps) Q&amp;A<a class="headerlink" href="#running-llms-in-production-llmops-qa" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p>Imported from <code>raw/guide/ai-engineering-interview-revision-guide.md</code> (Section 20.11). For collapsible flashcards, see <a href="../../guide/practice/practice-11-production-llmops/">practice-11-production-llmops</a>.</p>
+</blockquote>
+<hr />
+<h2 id="l1-foundations-recall">L1 — Foundations &amp; Recall<a class="headerlink" href="#l1-foundations-recall" title="Permanent link">&para;</a></h2>
+<h3 id="q2-what-are-the-prefill-and-decode-phases">Q2. What are the prefill and decode phases?<a class="headerlink" href="#q2-what-are-the-prefill-and-decode-phases" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Prefill processes all prompt tokens in parallel to build the KV cache and produce the first token (sets TTFT). Decode generates tokens one at a time, each attending to the cache (sets time per output token). They have different bottlenecks, so serving systems schedule and sometimes deploy them separately. (see <a href="../../guide/guide-07-inference-serving/#sec-7-2">guide-07-inference-serving#sec-7-2</a>)</p>
+<hr />
+<h3 id="q5-what-is-prefilldecode-disaggregation-and-when-is-it-worth-it">Q5. What is prefill/decode disaggregation, and when is it worth it?<a class="headerlink" href="#q5-what-is-prefilldecode-disaggregation-and-when-is-it-worth-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Running prefill and decode on separate GPU pools and transferring the KV cache between them over fast interconnect. Each pool is tuned for its bottleneck (parallelism, batch size, even hardware type), and prefill bursts no longer interfere with decode latency. It pays off at large scale with strict TTFT and ITL SLOs and long prompts; at small scale the KV transfer and complexity aren't worth it.</p>
+<hr />
+<h3 id="q8-what-does-it-take-to-serve-llms-in-production">Q8. What does it take to serve LLMs in production?<a class="headerlink" href="#q8-what-does-it-take-to-serve-llms-in-production" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Either via managed APIs (behind a gateway with retries, fallbacks, caching, logging) or self-hosted with an inference engine (vLLM, SGLang, TensorRT-LLM, TGI) on GPUs: continuous batching, paged KV cache, quantization, tensor parallelism for large models, autoscaling on queue depth, streaming responses, health checks, and observability of TTFT, ITL, throughput and errors. (see <a href="../../guide/guide-07-inference-serving/#sec-7-4">guide-07-inference-serving#sec-7-4</a>)</p>
+<hr />
+<h3 id="q9-what-is-quantization-and-why-use-it">Q9. What is quantization, and why use it?<a class="headerlink" href="#q9-what-is-quantization-and-why-use-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Storing weights (and optionally activations and KV cache) in fewer bits, e.g. FP16 → INT8/FP8 → INT4, to cut memory and speed up inference, especially memory-bound decoding. Methods include GPTQ, AWQ, SmoothQuant, FP8 and GGUF k-quants. (see <a href="../../guide/guide-07-inference-serving/#sec-7-5">guide-07-inference-serving#sec-7-5</a>)</p>
+<hr />
+<h3 id="q12-what-does-llm-observability-give-you">Q12. What does LLM observability give you?<a class="headerlink" href="#q12-what-does-llm-observability-give-you" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> End-to-end visibility into LLM applications: traces of every request through each step (prompt, retrieved context, model call, tool calls, outputs), with tokens, latency, cost, model version and evaluation scores attached, so you can debug why a specific answer was bad. Tools: Langfuse, LangSmith, Arize Phoenix, Datadog/Honeycomb, OpenTelemetry GenAI semantic conventions.</p>
+<hr />
+<h3 id="q13-what-are-guardrails-and-how-are-they-built">Q13. What are guardrails, and how are they built?<a class="headerlink" href="#q13-what-are-guardrails-and-how-are-they-built" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Checks around the model that enforce policy: input guards (PII redaction, injection and jailbreak detection, topic filters) and output guards (schema validation, toxicity, PII leakage, groundedness, off-topic, policy compliance). Implement with classifiers (Llama Guard-style), rules and regex, LLM judges for nuanced checks, and frameworks (NeMo Guardrails, Guardrails AI). Decide actions per violation: block, redact, regenerate or escalate; measure false positives. (see <a href="../../guide/guide-12-safety-security/#sec-12-3">guide-12-safety-security#sec-12-3</a>)</p>
+<hr />
+<h3 id="q16-what-are-the-main-levers-for-cutting-inference-cost">Q16. What are the main levers for cutting inference cost?<a class="headerlink" href="#q16-what-are-the-main-levers-for-cutting-inference-cost" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Route to the smallest adequate model; prompt caching; shorter prompts and fewer retrieved chunks; cap output length; response and semantic caching; batch APIs for offline jobs; distill a fine-tuned small model for high-volume tasks; and for self-hosting, quantization, continuous batching, higher utilization and spot or reserved capacity. (see <a href="../../guide/guide-07-inference-serving/#sec-7-7">guide-07-inference-serving#sec-7-7</a>)</p>
+<hr />
+<h3 id="q26-what-is-an-llm-gateway-and-why-put-one-in-front-of-providers">Q26. What is an LLM gateway, and why put one in front of providers?<a class="headerlink" href="#q26-what-is-an-llm-gateway-and-why-put-one-in-front-of-providers" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> A central proxy between applications and model providers that handles auth, routing, fallbacks, rate limits, quotas, caching, guardrails, logging and cost tracking in one place, so applications use one consistent API and policy is enforced centrally. (see <a href="../../guide/practice/practice-12-design-rounds/#q-36">practice-12-design-rounds#q-36</a>)</p>
+<hr />
+<h3 id="q31-what-does-tensorrt-llm-optimize">Q31. What does TensorRT-LLM optimize?<a class="headerlink" href="#q31-what-does-tensorrt-llm-optimize" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> NVIDIA's library that compiles models into optimized TensorRT engines: fused and hand-tuned CUDA kernels, FP8/INT4 quantization, in-flight batching, paged KV cache, speculative decoding and multi-GPU parallelism, typically deployed with Triton Inference Server. It often gives top performance on NVIDIA GPUs at the cost of a build step and less flexibility.</p>
+<hr />
+<h3 id="q33-what-does-ollama-add-on-top-of-llamacpp">Q33. What does Ollama add on top of llama.cpp?<a class="headerlink" href="#q33-what-does-ollama-add-on-top-of-llamacpp" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> A user-friendly wrapper around llama.cpp: it downloads and manages models from a library (with Modelfiles for system prompts and parameters), runs a local server with a simple REST API (and OpenAI-compatible endpoints), loads and unloads models on demand, and picks hardware acceleration automatically. Great for local development; less suited to high-throughput serving.</p>
+<hr />
+<h3 id="q40-what-is-semantic-routing-and-how-do-you-build-it">Q40. What is semantic routing, and how do you build it?<a class="headerlink" href="#q40-what-is-semantic-routing-and-how-do-you-build-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Routing requests by meaning to the right model, prompt or pipeline. Implement with embedding similarity to labeled example utterances per route, a small classifier, or an LLM router; route by intent (FAQ vs coding vs refund) or difficulty (simple → cheap model, complex → frontier). Measure routing accuracy and quality versus cost, with a fallback route for low confidence.</p>
+<hr />
+<hr />
+<h2 id="l2-applied-mechanism">L2 — Applied &amp; Mechanism<a class="headerlink" href="#l2-applied-mechanism" title="Permanent link">&para;</a></h2>
+<h3 id="q1-how-does-prompt-caching-save-cost-and-latency">Q1. How does prompt caching save cost and latency?<a class="headerlink" href="#q1-how-does-prompt-caching-save-cost-and-latency" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> The server stores the KV cache computed for a prompt prefix. When a later request starts with the exact same token prefix (system prompt, tool definitions, documents, earlier turns), it reuses those KV blocks and only prefills the new suffix. This cuts TTFT and cost (providers discount cached input tokens heavily). Requirements: exact prefix match, so put stable content first and variable content last; caches expire after minutes of inactivity. Engines implement it with hashed KV blocks (vLLM) or a radix tree (SGLang).</p>
+<hr />
+<h3 id="q3-why-is-prefill-limited-by-compute-but-decode-by-memory-bandwidth">Q3. Why is prefill limited by compute but decode by memory bandwidth?<a class="headerlink" href="#q3-why-is-prefill-limited-by-compute-but-decode-by-memory-bandwidth" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Prefill multiplies weight matrices by many token vectors at once (matrix–matrix), so each weight byte loaded is reused across hundreds of tokens: high arithmetic intensity, limited by FLOPs. Decode multiplies weights by one token vector per sequence (matrix–vector): every weight and KV byte is read for ~2 FLOPs, far below the GPU's FLOPs-to-bandwidth ratio, so speed is limited by memory bandwidth. Batching raises decode's intensity.</p>
+<hr />
+<h3 id="q4-how-does-chunked-prefill-protect-tail-latency">Q4. How does chunked prefill protect tail latency?<a class="headerlink" href="#q4-how-does-chunked-prefill-protect-tail-latency" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Long prompts are split into chunks that are processed across several scheduler iterations alongside ongoing decode steps, instead of one giant prefill that stalls every decoding request. Inter-token latency for active users stays smooth (better p99), and GPU utilization improves by mixing compute-bound and memory-bound work. Trade-off: slightly higher TTFT for the long prompt.</p>
+<hr />
+<h3 id="q6-walk-through-the-lifecycle-of-an-ai-product-from-idea-to-production">Q6. Walk through the lifecycle of an AI product from idea to production.<a class="headerlink" href="#q6-walk-through-the-lifecycle-of-an-ai-product-from-idea-to-production" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Problem framing (is AI needed? success metrics) → data and feasibility check → prototype with prompting on a strong model → build an eval set → iterate (prompting, RAG, tools, fine-tuning) → safety review and red-teaming → staged rollout (shadow, canary, A/B) → monitoring of quality, cost and drift → feedback loop into evals and data → ongoing model upgrades and cost optimization.</p>
+<hr />
+<h3 id="q7-how-does-llmops-differ-from-classic-mlops">Q7. How does LLMOps differ from classic MLOps?<a class="headerlink" href="#q7-how-does-llmops-differ-from-classic-mlops" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> LLMOps covers operating LLM applications: prompt versioning, eval suites with LLM judges, retrieval pipelines, guardrails, token cost tracking, tracing multi-step chains and agents, provider management and model upgrades. Traditional MLOps centers on training your own models: feature pipelines, training and retraining, model registries, and numeric metrics on labeled data. LLMOps deals more with non-deterministic open-ended outputs, third-party models and per-token costs.</p>
+<hr />
+<h3 id="q10-post-training-quantization-vs-quantization-aware-training-what-breaks-at-24-bits">Q10. Post-training quantization vs quantization-aware training: what breaks at 2–4 bits?<a class="headerlink" href="#q10-post-training-quantization-vs-quantization-aware-training-what-breaks-at-24-bits" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Post-training quantization (PTQ) quantizes a trained model using a small calibration set (GPTQ, AWQ): cheap, works well at 8 bits and usually 4 bits. Quantization-aware training (QAT) simulates quantization during training so the model learns to tolerate it: costly, but best at very low bits. At 2–4 bits: outlier weights and channels get clipped, error accumulates across layers, and quality drops first on reasoning, math, long context, code and non-English text, even when perplexity looks fine. Mitigations: per-group scales, keeping sensitive layers higher precision, AWQ-style scaling, QAT.</p>
+<hr />
+<h3 id="q11-what-would-you-monitor-for-an-llm-application">Q11. What would you monitor for an LLM application?<a class="headerlink" href="#q11-what-would-you-monitor-for-an-llm-application" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> System metrics (latency percentiles, TTFT, errors, rate limits, throughput), cost (tokens, cost per request and feature, cache hit rate), quality (sampled LLM-judge scores, groundedness, refusal rate, user feedback, task success), safety (flagged content, injection attempts, PII detections), and drift (input topic and length distributions, retrieval scores). Alert on anomalies and review sampled traces weekly. (see <a href="../../guide/guide-13-llmops/#sec-13-4">guide-13-llmops#sec-13-4</a>)</p>
+<hr />
+<h3 id="q14-how-do-you-filter-unsafe-ai-outputs">Q14. How do you filter unsafe AI outputs?<a class="headerlink" href="#q14-how-do-you-filter-unsafe-ai-outputs" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Run outputs (streamed in chunks or complete) through moderation classifiers by category (hate, sexual, violence, self-harm), PII detectors, and custom policy checks; apply per-category thresholds; block, mask or regenerate on violation; log for review; and tune thresholds with labeled data to balance over-blocking against misses. For streaming, buffer briefly or moderate incrementally.</p>
+<hr />
+<h3 id="q15-how-do-you-estimate-what-an-ai-feature-will-cost-to-run">Q15. How do you estimate what an AI feature will cost to run?<a class="headerlink" href="#q15-how-do-you-estimate-what-an-ai-feature-will-cost-to-run" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Requests/day × (input tokens × input price + output tokens × output price), including hidden calls (query rewriting, reranking, judges, retries, tool loops), embeddings and vector DB costs, and for self-hosting, GPU-hours from benchmarked throughput plus headroom. Model growth and apply discounts (caching, batch APIs). (see <a href="../../guide/guide-15-system-design/#sec-15-2">guide-15-system-design#sec-15-2</a>)</p>
+<hr />
+<h3 id="q17-how-do-you-ab-test-an-llm-feature">Q17. How do you A/B test an LLM feature?<a class="headerlink" href="#q17-how-do-you-ab-test-an-llm-feature" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Randomize users (not requests) into variants; define a primary metric (task success, retention, thumbs-up rate) plus guardrail metrics (latency, cost, safety, escalation); compute sample size for the expected effect; run long enough for novelty effects to fade; complement with LLM-judge scoring on sampled traffic; and analyze with proper statistics. Offline evals first so only promising variants reach A/B.</p>
+<hr />
+<h3 id="q18-how-does-cicd-change-for-ai-applications">Q18. How does CI/CD change for AI applications?<a class="headerlink" href="#q18-how-does-cicd-change-for-ai-applications" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> On top of unit and integration tests, every change to prompts, models, retrieval or tools runs an eval suite (deterministic checks and LLM judges) with thresholds that gate merges; results are compared with the baseline because outputs are non-deterministic. Deploys use shadow and canary stages with quality monitoring, and prompts and model versions are treated as deployable artifacts.</p>
+<hr />
+<h3 id="q19-how-do-you-version-and-ship-prompts">Q19. How do you version and ship prompts?<a class="headerlink" href="#q19-how-do-you-version-and-ship-prompts" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Store prompts in source control or a prompt registry with versions, owners and change history; reference prompt versions explicitly in code; log the prompt version with each request; require eval runs before promoting a version; and support rollback and A/B of prompt versions. Keep prompts tied to the model they were tuned for.</p>
+<hr />
+<h3 id="q20-how-do-you-version-models-and-roll-back-safely">Q20. How do you version models and roll back safely?<a class="headerlink" href="#q20-how-do-you-version-models-and-roll-back-safely" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Pin exact model versions (dated snapshots, not aliases like "latest"); record the version in logs; test new versions with evals and shadow traffic; roll out gradually behind flags; and keep the previous version deployable for instant rollback. Provider deprecations need migration plans and re-tuned prompts.</p>
+<hr />
+<h3 id="q21-how-do-you-rate-limit-an-llm-api">Q21. How do you rate-limit an LLM API?<a class="headerlink" href="#q21-how-do-you-rate-limit-an-llm-api" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Token buckets per key, user or tenant measured in tokens and requests; separate limits for input and output tokens; priority tiers; queue rather than reject bursts when latency allows; return 429 with Retry-After; and on the client side, respect provider limits with backoff and concurrency control. Distributed limiters use Redis or the gateway.</p>
+<hr />
+<h3 id="q22-how-do-you-swap-or-upgrade-models-without-downtime">Q22. How do you swap or upgrade models without downtime?<a class="headerlink" href="#q22-how-do-you-swap-or-upgrade-models-without-downtime" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Run old and new models side by side; evaluate offline; shadow traffic; canary a small percentage with monitoring; gradually shift traffic via flags or the router; keep fallbacks to the old model; for self-hosted, rolling updates with warmed replicas (weights preloaded) behind load balancers.</p>
+<hr />
+<h3 id="q23-how-do-feature-flags-help-ai-deployments">Q23. How do feature flags help AI deployments?<a class="headerlink" href="#q23-how-do-feature-flags-help-ai-deployments" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Toggling models, prompts, features and degraded modes at runtime without redeploying: gradual rollout by user segment, instant kill switches when quality or safety issues appear, A/B experiments, and quick fallback to non-AI paths.</p>
+<hr />
+<h3 id="q24-what-should-you-log-and-trace-in-an-llm-app">Q24. What should you log and trace in an LLM app?<a class="headerlink" href="#q24-what-should-you-log-and-trace-in-an-llm-app" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Trace each request with spans for every step (retrieval, model calls, tool calls, guardrails) including inputs, outputs, tokens, latency, cost, model and prompt versions, using OpenTelemetry or an LLM observability platform. Redact PII before storing, set retention policies, and link traces to user feedback and eval scores.</p>
+<hr />
+<h3 id="q25-how-do-you-handle-personal-data-flowing-through-llms">Q25. How do you handle personal data flowing through LLMs?<a class="headerlink" href="#q25-how-do-you-handle-personal-data-flowing-through-llms" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Minimize what's sent; detect and redact or tokenize PII before the model (Presidio-style detectors, regex, NER) and re-hydrate after if needed; use providers with zero-retention agreements or self-host for sensitive workloads; scan outputs for leakage; restrict and encrypt logs; and follow GDPR/HIPAA requirements for consent, retention and deletion.</p>
+<hr />
+<h3 id="q27-how-does-token-streaming-work">Q27. How does token streaming work?<a class="headerlink" href="#q27-how-does-token-streaming-work" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> The server sends each token (or small group) to the client as soon as it is generated instead of waiting for the full response, usually via Server-Sent Events or WebSockets. Each event carries a text delta; the client appends deltas and renders progressively. It doesn't speed up total generation but cuts perceived latency to roughly TTFT.</p>
+<hr />
+<h3 id="q28-how-do-you-implement-streaming-end-to-end">Q28. How do you implement streaming end to end?<a class="headerlink" href="#q28-how-do-you-implement-streaming-end-to-end" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Call the model with streaming enabled; forward deltas from your backend to the client over SSE (or WebSockets) without buffering (disable proxy buffering); handle partial JSON or tool-call deltas by accumulating; support client cancellation to stop generation; apply moderation incrementally; and handle reconnects and timeouts.</p>
+<hr />
+<h3 id="q29-what-makes-vllm-fast">Q29. What makes vLLM fast?<a class="headerlink" href="#q29-what-makes-vllm-fast" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> An open-source inference engine built around PagedAttention: the KV cache is stored in fixed-size blocks with a block table, removing fragmentation and enabling sharing (prefix caching, parallel sampling). It uses continuous batching at iteration level, plus chunked prefill, speculative decoding, quantization support, tensor and pipeline parallelism, multi-LoRA serving and an OpenAI-compatible server.</p>
+<hr />
+<h3 id="q30-what-makes-sglang-different">Q30. What makes SGLang different?<a class="headerlink" href="#q30-what-makes-sglang-different" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> An inference engine and frontend language focused on structured, multi-call LLM programs. Its RadixAttention keeps KV caches in a radix tree so shared prefixes across requests and calls (few-shot, multi-turn, agent loops) are reused automatically. It also offers fast constrained decoding (compressed finite-state machines for JSON and regex), an efficient scheduler with continuous batching, and strong performance for agentic and structured workloads.</p>
+<hr />
+<h3 id="q32-how-does-llamacpp-run-big-models-on-ordinary-hardware">Q32. How does llama.cpp run big models on ordinary hardware?<a class="headerlink" href="#q32-how-does-llamacpp-run-big-models-on-ordinary-hardware" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> A C/C++ inference engine with no heavy dependencies. It runs quantized models in the GGUF format (2–8-bit k-quants), memory-maps weights for fast loading, uses optimized SIMD kernels for CPUs (AVX, NEON) and backends for Apple Metal, CUDA, Vulkan and others, and can split layers between CPU and GPU. Quantization makes 7–70B models fit in laptop memory.</p>
+<hr />
+<h3 id="q34-how-do-you-choose-between-vllm-sglang-and-tensorrt-llm">Q34. How do you choose between vLLM, SGLang and TensorRT-LLM?<a class="headerlink" href="#q34-how-do-you-choose-between-vllm-sglang-and-tensorrt-llm" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> <em>vLLM</em>: broad model support, mature community, easy deployment; a strong default. <em>SGLang</em>: heavy prefix reuse (multi-turn, agents, few-shot), structured output, high-performance serving of DeepSeek-style and MoE models. <em>TensorRT-LLM</em>: squeezing maximum throughput and latency on NVIDIA hardware when you can invest in engine builds. Benchmark all on your models and traffic.</p>
+<hr />
+<h3 id="q35-which-slas-and-metrics-matter-for-production-ai">Q35. Which SLAs and metrics matter for production AI?<a class="headerlink" href="#q35-which-slas-and-metrics-matter-for-production-ai" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Latency (TTFT and end-to-end p50/p95/p99, inter-token latency), throughput (requests/s, tokens/s), availability (e.g. 99.9%), error rate, cost per request, and quality SLOs (eval scores, groundedness, task success), plus safety metrics. Goodput (requests meeting the SLO) captures the latency–throughput trade-off.</p>
+<hr />
+<h3 id="q36-cloud-vs-on-device-inference-what-are-the-trade-offs">Q36. Cloud vs on-device inference: what are the trade-offs?<a class="headerlink" href="#q36-cloud-vs-on-device-inference-what-are-the-trade-offs" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> <em>Cloud</em>: biggest models and best quality, easy updates, central monitoring; but network latency, per-token cost, connectivity dependence and data leaving the device. <em>On-device</em>: privacy, offline use, low latency, no per-call cost; but small models, limited memory and battery, fragmented hardware and harder updates. Hybrid routing gets the best of both.</p>
+<hr />
+<h3 id="q37-how-do-you-fall-back-when-the-main-model-is-down-or-rate-limited">Q37. How do you fall back when the main model is down or rate-limited?<a class="headerlink" href="#q37-how-do-you-fall-back-when-the-main-model-is-down-or-rate-limited" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Detect failures quickly (timeouts, 429/5xx, health checks); retry with backoff for transient errors; circuit breaker; route to an alternate provider or region with an equivalent model, then a smaller model, then cached or canned responses; keep prompts portable and test fallbacks in CI; queue non-urgent work.</p>
+<hr />
+<h3 id="q38-how-do-you-get-structured-output-reliably-at-scale">Q38. How do you get structured output reliably at scale?<a class="headerlink" href="#q38-how-do-you-get-structured-output-reliably-at-scale" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Prefer native structured-output or JSON-schema modes and constrained decoding (guaranteed valid syntax); define schemas with Pydantic; validate semantics (value ranges, cross-field rules); on failure, retry with the validation error; keep schemas simple (flat, few optional fields); and monitor parse-failure rates.</p>
+<hr />
+<h3 id="q39-how-do-you-handle-long-contexts-efficiently-in-production">Q39. How do you handle long contexts efficiently in production?<a class="headerlink" href="#q39-how-do-you-handle-long-contexts-efficiently-in-production" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Retrieve only what's needed instead of sending everything; compress context (summaries, extractive compression like LLMLingua, dropping old tool outputs); put stable content first for prefix caching; chunked prefill for long prompts; KV cache quantization; and use long-context models only where whole-document reasoning is necessary.</p>
+<hr />
+<h3 id="q41-how-do-you-keep-api-keys-and-secrets-safe-in-llm-apps">Q41. How do you keep API keys and secrets safe in LLM apps?<a class="headerlink" href="#q41-how-do-you-keep-api-keys-and-secrets-safe-in-llm-apps" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Store secrets in a secret manager (Vault, AWS Secrets Manager), never in code, prompts or logs; inject at runtime; rotate regularly; use per-service scoped keys and short-lived tokens; keep provider keys server-side (never in clients); tools receive credentials from the harness, not from the model's context; and scan repos and logs for leaks.</p>
+<hr />
+<hr />
+<h2 id="l3-scenarios-system-design">L3 — Scenarios &amp; System Design<a class="headerlink" href="#l3-scenarios-system-design" title="Permanent link">&para;</a></h2>
+<h3 id="q42-scenario-latency-spikes-every-day-at-peak-how-do-you-stabilize-it">Q42. Scenario: latency spikes every day at peak. How do you stabilize it?<a class="headerlink" href="#q42-scenario-latency-spikes-every-day-at-peak-how-do-you-stabilize-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Find where time goes (queueing, provider latency, long prompts). Then: provisioned or reserved capacity, multiple providers or regions with load balancing, request prioritization and queueing, prompt caching, shorter prompts and outputs, routing simple requests to smaller models, autoscaling on queue depth for self-hosted, and timeouts with fallback.</p>
+<hr />
+<h3 id="q43-scenario-p99-latency-doubled-after-a-deploy-but-the-model-didnt-change-how-do-you-find-the-cause">Q43. Scenario: p99 latency doubled after a deploy, but the model didn't change. How do you find the cause?<a class="headerlink" href="#q43-scenario-p99-latency-doubled-after-a-deploy-but-the-model-didnt-change-how-do-you-find-the-cause" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Compare traces before and after by stage. Likely culprits: longer prompts (template change, more retrieved chunks or history), output length increase, lost prompt-cache hits (prefix changed, e.g. a timestamp moved to the top), new sequential calls (extra guardrail or tool), retry storms, connection pooling or timeout config changes, or a dependency (vector DB) slowing down. Roll back if needed, then bisect the change.</p>
+<hr />
+<h3 id="q44-scenario-the-llm-bill-is-too-high-how-do-you-cut-it-without-hurting-quality">Q44. Scenario: the LLM bill is too high. How do you cut it without hurting quality?<a class="headerlink" href="#q44-scenario-the-llm-bill-is-too-high-how-do-you-cut-it-without-hurting-quality" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Attribute cost by feature and call type first. Then: model routing, prompt caching, trimming prompts and context, capping outputs, response caching, batch APIs for offline work, removing redundant calls (judges on every request, unnecessary retries), and distilling high-volume tasks into a fine-tuned small model, verifying each change on the eval set.</p>
+<hr />
+<h3 id="q45-scenario-you-hit-provider-rate-limits-at-peak-what-do-you-do">Q45. Scenario: you hit provider rate limits at peak. What do you do?<a class="headerlink" href="#q45-scenario-you-hit-provider-rate-limits-at-peak-what-do-you-do" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Client-side token-aware rate limiting and concurrency caps; queue and smooth bursts; exponential backoff with jitter on 429; request higher limits or provisioned throughput; spread load across keys, regions or providers; cache responses; reduce tokens per request; and prioritize interactive traffic over batch.</p>
+<hr />
+<h3 id="q46-scenario-you-need-to-move-off-a-single-llm-provider-with-zero-downtime-how">Q46. Scenario: you need to move off a single LLM provider with zero downtime. How?<a class="headerlink" href="#q46-scenario-you-need-to-move-off-a-single-llm-provider-with-zero-downtime-how" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Introduce an abstraction layer or gateway with a common API; maintain provider-specific prompt variants tested against your eval set; run the new provider in shadow, then canary, then gradual traffic shift; keep both active for failover; and watch quality, latency and cost per provider.</p>
+<hr />
+<h3 id="q47-scenario-the-system-handles-100-requestss-but-fails-at-5000-how-do-you-scale-it">Q47. Scenario: the system handles 100 requests/s but fails at 5,000. How do you scale it?<a class="headerlink" href="#q47-scenario-the-system-handles-100-requestss-but-fails-at-5000-how-do-you-scale-it" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Load-test to find the bottleneck (app servers, connection pools, database, vector DB, provider limits, GPUs). Then: async I/O and stateless horizontally scaled services; connection pooling; queues for async work with backpressure; caching; autoscaling (on queue depth for GPU services); rate limiting and load shedding for overload; and capacity agreements with providers.</p>
+<hr />
+<h3 id="q48-scenario-a-traffic-spike-takes-the-service-down-how-do-you-survive-peaks">Q48. Scenario: a traffic spike takes the service down. How do you survive peaks?<a class="headerlink" href="#q48-scenario-a-traffic-spike-takes-the-service-down-how-do-you-survive-peaks" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Admission control and load shedding (reject or queue low-priority requests early); autoscaling with pre-warmed capacity; graceful degradation (smaller models, cached responses, disabling expensive features); queue-based buffering; circuit breakers to protect dependencies; and capacity planning for known peaks.</p>
+<hr />
+<h3 id="q49-scenario-one-providers-outage-took-down-everything-how-do-you-remove-single-points-of-failure">Q49. Scenario: one provider's outage took down everything. How do you remove single points of failure?<a class="headerlink" href="#q49-scenario-one-providers-outage-took-down-everything-how-do-you-remove-single-points-of-failure" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Multi-provider and multi-region routing with health checks and automatic failover; self-hosted fallback models for critical paths; circuit breakers; cached and degraded modes; redundant vector stores and databases; regular failover drills; and dependency mapping to find other single points of failure.</p>
+<hr />
+<h3 id="q50-scenario-a-chain-of-llm-calls-fails-whenever-one-step-breaks-how-do-you-make-it-resilient">Q50. Scenario: a chain of LLM calls fails whenever one step breaks. How do you make it resilient?<a class="headerlink" href="#q50-scenario-a-chain-of-llm-calls-fails-whenever-one-step-breaks-how-do-you-make-it-resilient" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Make each step retryable and idempotent with timeouts; validate outputs between steps; per-step fallbacks (alternate model, simpler logic, skip optional steps); durable workflow execution with checkpoints (e.g. Temporal) so failures resume instead of restart; partial results when possible; and alert with trace context.</p>
+<hr />
+<h3 id="q51-scenario-nobody-can-tell-which-pipeline-step-is-failing-how-do-you-add-visibility">Q51. Scenario: nobody can tell which pipeline step is failing. How do you add visibility?<a class="headerlink" href="#q51-scenario-nobody-can-tell-which-pipeline-step-is-failing-how-do-you-add-visibility" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Instrument every step with distributed tracing (OpenTelemetry spans or an LLM observability tool) capturing inputs, outputs, latency, tokens, errors and versions; propagate a request ID; structured logs; per-step metrics and dashboards; automated eval scores on sampled traces; and alerts on per-step error and latency anomalies.</p>
+<hr />
+<h3 id="q52-scenario-accuracy-fell-sharply-after-quantization-how-do-you-win-it-back">Q52. Scenario: accuracy fell sharply after quantization. How do you win it back?<a class="headerlink" href="#q52-scenario-accuracy-fell-sharply-after-quantization-how-do-you-win-it-back" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Find which tasks degraded. Use a better method (AWQ or GPTQ with a representative calibration set from your domain); smaller group sizes; keep sensitive layers (embeddings, LM head, first and last layers) at higher precision; try FP8 instead of INT4; use QAT or quantization-aware fine-tuning (e.g. LoRA on top of the quantized model); or choose a larger model quantized more aggressively instead of a small model.</p>
+<hr />
+<h3 id="q53-scenario-one-broken-ai-component-can-take-down-the-whole-platform-how-do-you-contain-failures">Q53. Scenario: one broken AI component can take down the whole platform. How do you contain failures?<a class="headerlink" href="#q53-scenario-one-broken-ai-component-can-take-down-the-whole-platform-how-do-you-contain-failures" title="Permanent link">&para;</a></h3>
+<p><strong>A:</strong> Isolate components (bulkheads, separate resource pools), timeouts and circuit breakers on every AI dependency, defined fallback behavior per feature (non-AI path, cached results, reduced functionality), async processing for non-critical work, feature flags as kill switches, and chaos testing to verify that failures stay contained.</p>
+<hr />
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../mlops-qa/" class="md-footer__link md-footer__link--prev" aria-label="Previous: MLOps Q&amp;A">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                MLOps Q&A
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../system-design-qa/" class="md-footer__link md-footer__link--next" aria-label="Next: System Design Q&amp;A">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                System Design Q&A
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.indexes", "navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "toc.follow", "search.suggest", "search.highlight", "search.share", "content.code.copy", "content.action.edit"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
