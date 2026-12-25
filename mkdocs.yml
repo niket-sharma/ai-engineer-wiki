@@ -120,7 +120,111 @@ nav:
           - "20.13 Hands-On Coding": guide/practice/practice-13-coding.md
           - "20.14 Judgment & Behavioral": guide/practice/practice-14-judgment-behavioral.md
   - Wiki Index: index.md
-  - Concepts: concepts/
-  - System Design: system-design/
-  - Q&A Bank: qa/
-  - Cheatsheets: cheatsheets/
+  - Concepts:
+      - Transformers & Architecture:
+          - Attention Mechanism: concepts/attention-mechanism.md
+          - Flash Attention: concepts/flash-attention.md
+          - Positional Encoding: concepts/positional-encoding.md
+          - Transformer Architecture: concepts/transformer-architecture.md
+      - Training & Alignment:
+          - Distributed Training: concepts/distributed-training.md
+          - DPO: concepts/dpo.md
+          - Gradient Checkpointing: concepts/gradient-checkpointing.md
+          - GRPO: concepts/grpo.md
+          - Learning Rate Schedules: concepts/learning-rate-schedules.md
+          - "LoRA & QLoRA": concepts/lora-qlora.md
+          - Mixed Precision Training: concepts/mixed-precision-training.md
+          - Optimizers: concepts/optimizers.md
+          - PPO: concepts/ppo.md
+          - PyTorch Internals: concepts/pytorch-internals.md
+          - RLHF: concepts/rlhf.md
+      - Inference & Serving:
+          - Continuous Batching: concepts/continuous-batching.md
+          - KV Cache: concepts/kv-cache.md
+          - LLM Cost Optimization: concepts/cost-optimization.md
+          - Model Routing: concepts/model-routing.md
+          - Paged Attention: concepts/paged-attention.md
+          - Quantization: concepts/quantization.md
+          - Speculative Decoding: concepts/speculative-decoding.md
+          - Tensor Parallelism: concepts/tensor-parallelism.md
+      - RAG & Retrieval:
+          - Agentic RAG: concepts/agentic-rag.md
+          - BM25 and Sparse Retrieval: concepts/bm25-and-sparse-retrieval.md
+          - Chunking Strategies: concepts/chunking-strategies.md
+          - Embedding Evaluation: concepts/embedding-evaluation.md
+          - Embedding Models: concepts/embedding-models.md
+          - Hybrid Search: concepts/hybrid-search.md
+          - Query Rewriting: concepts/query-rewriting.md
+          - RAG Evaluation: concepts/rag-evaluation.md
+          - RAG Systems: concepts/rag-systems.md
+          - Reranking: concepts/reranking.md
+          - Vector Databases: concepts/vector-databases.md
+      - Agents & Prompting:
+          - Agent Architectures: concepts/agent-architectures.md
+          - Agent Evaluation: concepts/agent-evaluation.md
+          - Agent Memory: concepts/agent-memory.md
+          - Chain-of-Thought Prompting: concepts/chain-of-thought.md
+          - Function Calling: concepts/function-calling.md
+          - "LangGraph & Agents": concepts/langgraph-agents.md
+          - MCP Protocol: concepts/mcp-protocol.md
+          - Multi-Agent Systems: concepts/multi-agent-systems.md
+          - Prompt Engineering: concepts/prompt-engineering.md
+          - Structured Output Generation: concepts/structured-output.md
+          - Tool Use: concepts/tool-use.md
+      - Evaluation, Safety & Ops:
+          - "A/B Testing & Experimentation": concepts/ab-testing.md
+          - LLM Evaluation: concepts/llm-evaluation.md
+          - LLM Observability: concepts/observability-llm.md
+          - Model Interpretability: concepts/interpretability.md
+          - "Model Monitoring & Drift Detection": concepts/model-monitoring.md
+          - Offline vs Online Evaluation: concepts/offline-vs-online-eval.md
+          - Prompt Injection: concepts/prompt-injection.md
+          - Safety and Guardrails: concepts/safety-and-guardrails.md
+      - Classic ML & Algorithms:
+          - Bayesian Methods: concepts/bayesian-methods.md
+          - Causal Inference: concepts/causal-inference.md
+          - Dynamic Programming: concepts/dynamic-programming.md
+          - Feature Engineering: concepts/feature-engineering.md
+          - Gradient Boosting: concepts/gradient-boosting.md
+          - Graph Algorithms: concepts/graph-algorithms.md
+          - "Heap & Priority Queue Patterns": concepts/heap-patterns.md
+          - Imbalanced Classification: concepts/imbalanced-classification.md
+          - Probability Calibration: concepts/calibration.md
+          - Time Series Analysis: concepts/time-series.md
+          - "Two Pointers & Sliding Window": concepts/two-pointers-sliding-window.md
+  - System Design:
+      - Embedding Service Design: system-design/embedding-service-design.md
+      - Feature Store Design: system-design/feature-store.md
+      - LLM Serving Infrastructure: system-design/llm-serving-infra.md
+      - ML Feature Pipeline Design: system-design/ml-feature-pipeline-design.md
+      - ML Platform Design: system-design/ml-platform.md
+      - RAG Pipeline Design: system-design/rag-pipeline-design.md
+      - Recommendation System Design: system-design/recommendation-system-design.md
+      - Search System Design: system-design/search-system-design.md
+  - Q&A Bank:
+      - "Rapid-Fire Q&A (80 Questions)": qa/rapid-fire-qa.md
+      - Core LLM Concepts Q&A: qa/llm-core-concepts-qa.md
+      - Transformers Q&A: qa/transformers-qa.md
+      - "Prompting & Context Engineering Q&A": qa/prompting-context-qa.md
+      - "Fine-Tuning & Alignment Q&A": qa/fine-tuning-alignment-qa.md
+      - "RL & Alignment Q&A": qa/rl-qa.md
+      - "Inference, Serving & Scale Q&A": qa/inference-serving-qa.md
+      - "RAG & Retrieval Q&A": qa/rag-qa.md
+      - "Retrieval & RAG Q&A": qa/rag-retrieval-qa.md
+      - "Embeddings & Vector Search Q&A": qa/embeddings-vector-search-qa.md
+      - "Agents & Orchestration Q&A": qa/agents-qa.md
+      - "Agents & Tool Use Q&A": qa/agents-tool-use-qa.md
+      - "Vision, Speech & Multimodal Q&A": qa/multimodal-voice-qa.md
+      - "Measuring Quality & Evaluation Q&A": qa/evaluation-qa.md
+      - "Safety, Privacy & Governance Q&A": qa/safety-governance-qa.md
+      - MLOps Q&A: qa/mlops-qa.md
+      - Running LLMs in Production (LLMOps) Q&A: qa/production-llmops-qa.md
+      - System Design Q&A: qa/system-design-qa.md
+      - LLM System Design Rounds Q&A: qa/design-rounds-qa.md
+      - Hands-On AI Engineering Coding Q&A: qa/coding-qa.md
+      - Behavioral Q&A: qa/behavioral-qa.md
+      - "Judgment & Behavioral Q&A": qa/judgment-behavioral-qa.md
+  - Cheatsheets:
+      - Acronyms Cheatsheet: cheatsheets/acronyms.md
+      - Algorithm Complexity Guide: cheatsheets/complexity-guide.md
+      - "Math & Notation Cheatsheet": cheatsheets/math-and-notation.md
